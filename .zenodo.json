@@ -1,0 +1,25 @@
+{
+  "upload_type": "software",
+  "title": "Unconditional Landau-Iwaniec P_2 Theorem for C^2 + B over Every Characteristic-2 Finite Field F_{2^a}[T], Prime-Argument P^2 + B, and Higher Frobenius C^p + B: Zero-Sorry Lean 4 Formalization (27 Theorems), AI-Assisted Research Draft, and Verification Suite",
+  "description": "Standalone zero-sorry Lean 4.36.0 formalization (27 universally quantified algebraic and exact integer-power theorems, zero external dependencies, audited against standard Lean axioms), standalone Python 3 verification suite (master Kloosterman phase checks and exact outward-rounded integer quadrature certificates), and AI-assisted LaTeX/PDF research manuscript proving an unconditional characteristic-2 Landau-Iwaniec P_2 theorem for C^2 + B over every F_{2^a}[T] (including F_2[T]), an improved ternary divisor lower bound (145/96)a_q, prime-argument P^2 + B = P_4 (q >= 2) and P_3 (q >= 4096), and all-characteristic Frobenius C^p + B = P_{p+1}. Disclosure: orchestrated by l-tinuviel (independent contributor); proofs, 16-point adversarial referee revisions, Lean 4 formalization, Python checks, and manuscript drafting were produced with LLM agents. All 27 Lean 4 theorems are unconditionally machine-verified; the surrounding analytic arguments invite human specialist review.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "l-tinuviel",
+      "affiliation": "Independent Contributor (Workflow Orchestrator; AI-assisted mathematical draft)"
+    }
+  ],
+  "keywords": [
+    "Landau problem",
+    "almost-primes P2",
+    "finite fields",
+    "characteristic 2",
+    "inseparable quadratic polynomials",
+    "Iwaniec linear sieve",
+    "Kloosterman sums",
+    "Selberg sieve",
+    "Lean 4",
+    "formal verification",
+    "AI-assisted mathematics"
+  ]
+}

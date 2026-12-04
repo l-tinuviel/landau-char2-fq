@@ -1,0 +1,769 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Ft}{\mathbb{F}_2}
+\newcommand{\Fthree}{\mathbb{F}_3}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ML}{\mathcal{M}_L}
+\newcommand{\IL}{\mathcal{I}_L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fraka}{\mathfrak{a}}
+
+\title[{Unconditional Landau--Iwaniec $P_2$ over $\F_{2^a}[T]$}]{Unconditional Landau--Iwaniec \texorpdfstring{$P_2$}{P2} Theorem for \texorpdfstring{$C^2 + B$}{C\string^2 + B} over Every Characteristic-\texorpdfstring{$2$}{2} Finite Field \texorpdfstring{$\F_{2^a}[T]$}{F\string_{2\string^a}[T]}, Prime-Argument \texorpdfstring{$P^2 + B$}{P\string^2 + B}, and Higher Frobenius \texorpdfstring{$C^p + B$}{C\string^p + B}}
+
+\author{l-tinuviel}
+\address{Workflow Orchestrator / Independent Contributor (AI-assisted mathematical draft; see Disclosure in Section~6)}
+\email{3161661537@qq.com}
+
+\subjclass[2020]{Primary 11T55, 11N36; Secondary 11N32, 11L05, 11T06}
+\keywords{Landau problem over finite fields, characteristic $2$, inseparable quadratic polynomials, Iwaniec linear sieve, Kloosterman sums, almost-primes $P_2$, mixed-dimension Selberg sieve, Frobenius polynomials}
+
+\begin{document}
+
+\begin{abstract}
+Known quadratic Bateman--Horn results over function fields operate either in the large-$q$ limit for separable polynomials (Entin~\cite{Ent16}) or in odd characteristic (Sawin--Shusterman~\cite{SS20}), leaving inseparable polynomials $C(T)^2 + B(T)$ in characteristic~$2$ uncovered. We establish an unconditional function-field analogue of Iwaniec's $P_2$ theorem~\cite{Iwa78} for $C^2 + B$ over \emph{every} characteristic-$2$ finite field $\Fq[T]$ ($q = 2^a$), including the minimal field $\Ft[T]$ ($q = 2$).
+
+At the heart of our proof is an exact master Kloosterman phase identity over $\Fq[T]$ that handles all common-factor overlaps simultaneously via a single inversion modulo the product $V\ell$ (and $Q V\ell$ in progressions $C \equiv c_0 \pmod Q$). Combining this identity with characteristic-$2$ Kloosterman Weil bounds and Ramanujan-sum completion yields a well-factorable bilinear distribution level $\alpha < \frac{13 - 17\gamma}{24}$ relative to output degree $2L$ (strictly exceeding $1/2$ for all $\gamma < 1/17$, and reaching $\alpha < 13/24$ when $Q = 1$). Using Iwaniec's well-factorable linear sieve~\cite{Iwa80} with elementary Richert logarithmic weights---requiring no Greaves-type weighted sieve---and outward-rounded exact integer quadrature certificates, we prove that for every $q = 2^a$, every fixed nonsquare $B \in \Fq[T]$, and every fixed $\gamma < 14/2125$, uniformly over all admissible progressions $C \equiv c_0 \pmod Q$ with $\deg Q \le \gamma L$,
+\begin{multline*}
+  \#\bigl\{C \in \ML(\Fq) : C \equiv c_0 \pmod Q,\; \Omega(C^2 + B) \le 2,\; \deg P^-(C^2 + B) \ge \tfrac{2}{9}L - O(1)\bigr\} \\
+  \gg_{q,B,\gamma} \frac{q^{L - \deg Q}}{L}.
+\end{multline*}
+As an application of the same dispersion estimate, we break the true elementary exact-count barrier $\frac{3}{2}\fraka_q$ for the ternary divisor function, proving $\liminf_{L \to \infty} (q^L L^2)^{-1} \sum_{C \in \ML} \tau_3(C^2 + T) \ge \frac{145}{96}\fraka_q$.
+
+We also treat prime arguments $P^2 + B$ in characteristic~$2$: we characterize exact prime-input admissibility ($T(T+1) \mid B$ when $q = 2$, with a sharp counterexample $B_* = 1 + T^3(T+1)^2$ forcing $\Omega(P^2 + B_*) \ge 5$), establish unconditional $P_4$ over every $q = 2^a$ for every prime-input admissible nonsquare $B$ via a mixed-dimension Selberg upper sieve (certifying a shifted objective $< 3.89043$ vs.\ Kao's $3.9667$), and determine large-field $P_3$ thresholds ($q \ge 2^{12}$ via Sawin--Greaves and $q \ge 2^{13}$ via elementary Richert weights). Finally, over every finite field $\Fq[T]$ of odd characteristic $p \ge 3$, an elementary Richert calculation reducing to $27 > 16$ proves $\Omega(C^p + B) \le p + 1$ for $\gg_{q,B} q^L/L$ inputs whenever $B' \ne 0$, and explicit characteristic-$3$ rational cube-root identities pinpoint the completion dimension barrier for $C^3 + T$. Core algebraic identities, Richert weight inequalities, dispersion budgets, and Sawin--Greaves integer-power entropy certificates are machine-verified with zero \texttt{sorry} in an accompanying standalone Lean~4 library, while all outward-rounded quadrature certificates are independently verified in an accompanying zero-dependency Python~3 suite.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Main Results}
+%======================================================================
+
+\subsection{Background and the characteristic-\texorpdfstring{$2$}{2} inseparable gap}
+Landau's fourth problem asks whether $n^2 + 1$ represents infinitely many primes. In a landmark paper, Iwaniec~\cite{Iwa78} proved unconditionally that every primitive irreducible quadratic polynomial $a n^2 + b n + c \in \Z[n]$ with $a > 0$ and no fixed prime divisor (excluding e.g.\ $n^2 + n + 2$, which is always even) infinitely often takes $P_2$ values (numbers with at most two prime factors counted with multiplicity $\Omega$). Over function fields $\Fq[T]$, full prime-value (Bateman--Horn) asymptotics for quadratic polynomials have been established by Entin~\cite{Ent16} in the large-$q$ limit $q \to \infty$ at fixed degree for separable polynomials, and by Sawin--Shusterman~\cite{SS20} over fixed sufficiently large odd-characteristic finite fields; thus the characteristic-$2$ inseparable family $C(T)^2 + B(T)$ (where $\frac{\partial}{\partial C}(C^2 + B) = 0$) lies outside both results. Meanwhile, Conrad~\cite{Con05} demonstrated striking characteristic-$2$ non-analogies and hidden local obstructions for irreducible values of inseparable polynomials.
+
+The goal of this paper is to resolve the almost-prime Landau problem for inseparable quadratics $C(T)^2 + B(T)$ unconditionally over \emph{every} fixed characteristic-$2$ finite field $\Fq[T]$ ($q = 2^a$), including the minimal field $\Ft[T]$ ($q = 2$), using only classical one-variable Kloosterman Weil bounds and elementary Richert weights inside Iwaniec's well-factorable linear sieve~\cite{Iwa80}. We also resolve the companion problems of prime arguments $P^2 + B$, the ternary divisor sum $\tau_3(C^2 + T)$, and higher Frobenius polynomials $C^p + B$ in all odd characteristics $p \ge 3$.
+
+\subsection{Notation}
+Throughout, $q = p^a$ is a prime power ($p = 2$ in Sections~\ref{sec:phase}--\ref{sec:prime-arg}, and $p \ge 3$ in Section~\ref{sec:frobenius}). Let $\ML = \ML(\Fq)$ denote the set of monic polynomials of degree $L$ over $\Fq$, and $\IL = \IL(\Fq) \subset \ML(\Fq)$ the subset of monic irreducibles of degree $L$. For $0 \ne f \in \Fq[T]$, we write $|f| := q^{\deg f}$, $\Omega(f)$ for the total number of monic irreducible factors of $f$ counted with multiplicity, $\omega(f)$ for the number of distinct monic irreducible factors, $\tau(f)$ and $\tau_3(f)$ for the binary and ternary divisor functions on monic divisors, and $P^-(f)$ for the smallest-degree monic irreducible factor of $f$ (with $\deg P^-(1) := +\infty$). For $a, b \in \Fq[T]$, $(a, b) := \gcd(a, b)$ and $[a, b] := \lcm(a, b)$ are normalized to be monic. We write $e(r) := (-1)^{\Tr_{q/2}([T^{-1}] r)}$ for rational functions $r \in \Fq(T)$ in characteristic~$2$, where $[T^{-1}] r \in \Fq$ is the coefficient of $T^{-1}$ in the Laurent expansion of $r$ at $\infty$ (so $e(r) = 1$ whenever $r \in \Fq[T]$ or $\deg r \le -2$).
+
+\subsection{Statement of main results}
+
+\begin{theorem}[{Unconditional Landau--Iwaniec $P_2$ theorem over every $\F_{2^a}[T]$}]\label{thm:landau-p2}
+Let $q = 2^a$ ($a \ge 1$, including $q = 2$), let $B \in \Fq[T]$ be any fixed nonsquare polynomial, and let $0 \le \gamma < \frac{14}{2125} = 0.0065882\dots$ be fixed. Then for all sufficiently large $L$, uniformly over all monic moduli $Q \in \Fq[T]$ with $\deg Q \le \gamma L$ and all residues $c_0 \in \Fq[T]$ satisfying $(c_0^2 + B, Q) = 1$,
+\begin{multline}\label{eq:landau-p2}
+  \#\Bigl\{C \in \ML(\Fq) : C \equiv c_0 \pmod Q,\; \Omega(C^2 + B) \le 2,\; \deg P^-(C^2 + B) \ge \tfrac{2}{9}L - O_{q,B}(1)\Bigr\} \\
+  \gg_{q,B,\gamma} \frac{q^{L - \deg Q}}{L}.
+\end{multline}
+In particular, taking $Q = 1$, for every fixed nonsquare $B \in \Ft[T]$ (such as $B = T$), $C^2 + B$ takes $P_2$ values for $\gg_B 2^L / L$ monic polynomials $C \in \ML(\Ft)$.
+\end{theorem}
+
+The analytic engine driving Theorem~\ref{thm:landau-p2} is a super-halfway well-factorable bilinear dispersion estimate for the sieve remainders of $C^2 + T H^2$ in progressions. For any fixed $0 \ne H \in \Fq[T]$, monic modulus $Q$ of degree $e$, residue $c$ with $\deg c < e$ and $(c^2 + TH^2, Q) = 1$, and squarefree monic $d \in \Fq[T]$ coprime to $Q$, define the progression remainder
+\begin{equation}\label{eq:rem-def}
+  R_{L,Q}(d) := \#\bigl\{X \in \mathcal{M}_l(\Fq) : d \mid (c + QX)^2 + T H^2\bigr\} - \frac{q^l}{|d|},
+  \qquad l := L - e.
+\end{equation}
+(When $Q = 1$, we write $R_L(d) := R_{L,1}(d)$.) Because squaring is bijective on $\Fq[T]/(d)$ for squarefree $d$, we have $R_{L,Q}(d) = 0$ identically whenever $\deg d \le l$. Beyond $\deg d = l$, we obtain:
+
+\begin{theorem}[Super-halfway bilinear dispersion in progressions]\label{thm:dispersion}
+Let $q = 2^a$ and $0 \ne H \in \Fq[T]$ be fixed. Let $Q \in \Fq[T]$ be monic of degree $e < L/2$ and $c \in \Fq[T]$ satisfy $\deg c < e$ and $(c^2 + TH^2, Q) = 1$; put $l := L - e$. For any integers $M, b \ge 0$ with $M, b \le l$ and any $1$-bounded complex sequences $(\alpha_m), (\beta_n)$, define
+\[
+  S_Q(M, b) := \sum_{\substack{\deg m = M,\; \deg n = b \\ m, n \text{ monic squarefree} \\ (mn, Q) = (m, n) = 1}} \alpha_m \beta_n R_{L,Q}(mn).
+\]
+Then uniformly in $Q, c, M, b, \alpha, \beta$,
+\begin{equation}\label{eq:dispersion}
+  \bigl|S_Q(M, b)\bigr|^2
+  \ll_{q,H} q^{o(L)} \Bigl(q^{M + l} + q^{\frac{7}{4}M + 3b + e} + q^{\frac{3}{2}M}\Bigr).
+\end{equation}
+In particular, for any fixed $0 \le \gamma < 1/5$ and $\varepsilon > 0$, uniformly over all $e \le \gamma L$ (so $l = L - e \ge (1 - \gamma)L$), $S_Q(M, b)$ achieves a uniform power saving $O_{q,H,\varepsilon}(q^{l - \delta L})$ (with $\delta = \varepsilon/2 > 0$) whenever $M \le (1 - \gamma - \varepsilon)L$ and $b \le (\frac{1}{12} - \frac{5}{12}\gamma - \varepsilon)L$. Relative to output degree $2L$, this gives well-factorable bilinear distribution level $\alpha < \frac{13 - 17\gamma}{24}$, which is strictly super-halfway ($\alpha > 1/2$) for every $\gamma < 1/17$ and reaches $\alpha < \frac{13}{24}$ when $Q = 1$.
+\end{theorem}
+
+The dispersion region of Theorem~\ref{thm:dispersion} immediately breaks the elementary exact-count barrier $\frac{3}{2}\fraka_q$ for the ternary divisor function $\tau_3(C^2 + T)$:
+
+\begin{theorem}[Ternary divisor lower bound for $C^2 + T$]\label{thm:tau3}
+Let $q = 2^a$ ($a \ge 1$) and put $\fraka_q := \prod_\pi (1 - |\pi|^{-1})^2(1 + 2|\pi|^{-1})$. Then
+\begin{equation}\label{eq:tau3}
+  \liminf_{L \to \infty} \frac{1}{q^L L^2} \sum_{C \in \ML(\Fq)} \tau_3(C^2 + T)
+  \ge \frac{145}{96}\,\fraka_q,
+\end{equation}
+strictly improving the elementary exact-count lower bound $\frac{3}{2}\fraka_q$ by $+\frac{1}{96}\fraka_q$.
+\end{theorem}
+
+Next, we investigate prime arguments $P \in \IL(\Fq)$ for $P^2 + B$ in characteristic~$2$, uncovering an exact binary admissibility obstruction, an unconditional $P_4$ bound across all $q = 2^a$ via a mixed-dimension Selberg upper sieve, and explicit large-field $P_3$ thresholds:
+
+\begin{theorem}[Prime-argument Landau $P^2 + B$ in characteristic~$2$]\label{thm:prime-arg}
+Let $q = 2^a$ ($a \ge 1$) and let $B \in \Fq[T]$ be a fixed nonsquare polynomial.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Exact prime-input admissibility and binary forced-factor obstruction.)} Call $B$ \emph{prime-input admissible} if for every monic irreducible $\pi \in \Fq[T]$, there exists a unit $u \in (\Fq[T]/(\pi))^\times$ with $u^2 + B \not\equiv 0 \pmod \pi$. For $q \ge 4$, every nonsquare $B$ is prime-input admissible; for $q = 2$, $B$ is prime-input admissible if and only if $T(T+1) \mid B$. Conversely, over $\Ft[T]$, the nonsquare polynomial $B_* := 1 + T^3(T+1)^2$ satisfies $T^2(T+1)^2 \mid (P^2 + B_*)$ with nonconstant cofactor for every irreducible $P \in \IL(\Ft)$ of degree $L > 1$, forcing $\Omega(P^2 + B_*) \ge 5$ (sharp at $P = T^2 + T + 1$), which rules out an unrestricted binary $P_4$ theorem.
+  \item \textup{(Unconditional $P_4$ over every $\F_{2^a}[T]$.)} Whenever $B$ is prime-input admissible (in particular, for all nonsquare $B$ when $q \ge 4$, and all nonsquare $B$ divisible by $T(T+1)$ when $q = 2$),
+  \begin{equation}\label{eq:prime-p4}
+    \#\bigl\{P \in \IL(\Fq) : \Omega(P^2 + B) \le 4\bigr\} \gg_{q,B} \frac{q^L}{L^2}.
+  \end{equation}
+  For $B = T$ over $\Ft[T]$, every irreducible $P$ of degree $L > 1$ satisfies $(T+1) \parallel (P^2 + T)$, yielding $\Omega((P^2 + T)/(T+1)) \le 4$ and raw $\Omega(P^2 + T) \le 5$ for $\gg 2^L/L^2$ irreducibles $P \in \IL(\Ft)$.
+  \item \textup{(Large-field $P_3$ thresholds.)} For every prime-input admissible nonsquare $B \in \Fq[T]$,
+  \[
+    \#\bigl\{P \in \IL(\Fq) : \Omega(P^2 + B) \le 3\bigr\} \gg_{q,B} \frac{q^L}{L^2}
+  \]
+  holds unconditionally for all $q \ge 2^{12} = 4{,}096$ (combining Sawin~\cite[Lemma~8.15]{Saw21} with Greaves's weighted linear sieve~\cite{Gre86}), and for all $q \ge 2^{13} = 8{,}192$ using elementary Richert weights alone.
+\end{enumerate}
+\end{theorem}
+
+Finally, we treat higher-degree Frobenius polynomials $C^p + B$ across all odd characteristics $p \ge 3$ and clarify the exact algebraic barrier at $p = 3$:
+
+\begin{theorem}[All-characteristic higher Frobenius Landau $C^p + B = P_{p+1}$ and cubic root formulas]\label{thm:frobenius}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Let $p \ge 3$ be any odd prime, $q = p^a$ ($a \ge 1$, including $q = p$), and $B \in \Fq[T]$ any fixed polynomial with $B' \ne 0$. Then for all sufficiently large $L$,
+  \begin{equation}\label{eq:frob-pp1}
+    \#\bigl\{C \in \ML(\Fq) : \Omega(C^p + B) \le p + 1\bigr\} \gg_{q,B} \frac{q^L}{L}.
+  \end{equation}
+  \item In characteristic $p = 3$, write any squarefree monic $m \in \Fq[T]$ uniquely as $m = U_0^3 + T U_1^3 + T^2 U_2^3$ (via inverse Frobenius on coefficients), and let $z \in \Fq[T]/(m)$ be the unique cube root of $T$ modulo $m$. Then $U_0 U_2 - U_1^2 \equiv -(U_1 - z U_2)^2 \pmod m$ and $m' \equiv (U_1 - z U_2)^3 \pmod m$ are units modulo $m$, and
+  \begin{equation}\label{eq:cubic-root}
+    z \equiv \frac{U_0 U_1 - T U_2^2}{U_0 U_2 - U_1^2} \pmod m,
+    \qquad
+    z m' \equiv -U_0 U_1^2 - U_0^2 U_2 - T U_1 U_2^2 \pmod m.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Outline of the paper}
+Section~\ref{sec:phase} develops the exact characteristic-$2$ squaring arithmetic and proves the master Kloosterman phase identity (Proposition~\ref{prop:master-phase}). Section~\ref{sec:dispersion} proves Theorem~\ref{thm:dispersion}, deduces Theorem~\ref{thm:landau-p2} via Iwaniec's well-factorable linear sieve and exact outward-rounded integer quadrature certificates, and proves Theorem~\ref{thm:tau3}. Section~\ref{sec:prime-arg} proves Theorem~\ref{thm:prime-arg} via the mixed-dimension Selberg upper sieve and Sawin--Greaves / Richert entropy bounds. Section~\ref{sec:frobenius} proves Theorem~\ref{thm:frobenius} and analyzes the characteristic-$3$ completion barrier. Section~\ref{sec:verification} summarizes our standalone zero-\texttt{sorry} Lean~4 library, Python verification suite, and transparent AI-assistance disclosure.
+
+%======================================================================
+\section{Characteristic-2 Squaring Arithmetic and the Master Phase Identity}\label{sec:phase}
+%======================================================================
+
+Let $q = 2^a$. Because Frobenius squaring $x \mapsto x^2$ is an automorphism of $\Fq$, every polynomial $B(T) = \sum_i b_i T^i \in \Fq[T]$ admits a unique decomposition
+\begin{equation}\label{eq:B-decomp}
+  B(T) = B_0(T)^2 + T H(T)^2, \qquad
+  B_0(T) := \sum_i \sqrt{b_{2i}}\,T^i, \quad
+  H(T) := \sum_i \sqrt{b_{2i+1}}\,T^i,
+\end{equation}
+with $B$ nonsquare if and only if $H \ne 0$. Whenever $L > \deg B_0$, translation $C \mapsto C + B_0$ bijects $\ML(\Fq)$ onto itself, maps the congruence class $C \equiv c_0 \pmod Q$ to $C \equiv c_0 + B_0 \pmod Q$, and transforms $C^2 + B$ into $C^2 + T H^2$. Note that $(C^2 + T H^2)' = H^2$, so every repeated prime factor of $C^2 + T H^2$ divides the fixed polynomial $H$.
+
+\begin{lemma}[Unique square roots modulo squarefree $d$ and zero-remainder cancellation]\label{lem:sqrt-exact}
+Let $d \in \Fq[T]$ be monic and squarefree.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Squaring $x \mapsto x^2$ is a ring automorphism of $\Fq[T]/(d)$. In particular, there exists a unique class $r_d \in \Fq[T]/(d)$ with $r_d^2 \equiv T \pmod d$, and for any $H \in \Fq[T]$, $d \mid (C^2 + T H^2)$ if and only if $C \equiv H r_d \pmod d$.
+  \item For every monic $Q$ of degree $e$ and residue $c$ with $\deg c < e$, if $(d, Q) = 1$, then $d \mid ((c + Q X)^2 + T H^2)$ if and only if $X \equiv s_d \pmod d$, where $s_d := Q^{-1}(c + H r_d) \pmod d$. Consequently, $R_{L,Q}(d) = 0$ identically whenever $\deg d \le l = L - e$.
+  \item When $Q = 1$, $H = 1$ (i.e.\ $C^2 + T$), for every integer $D$ with $L < D \le 2L - 2$,
+  \[
+    \sum_{\substack{\deg d = D \\ d \text{ monic squarefree}}} R_L(d) = 0.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\textup{(a)} holds by CRT since $\Fq[T]/(d) \cong \prod_{\pi \mid d} \Fq[T]/(\pi)$ is a product of finite fields of characteristic~$2$, on each of which Frobenius squaring is bijective. Part~\textup{(b)} follows immediately because $X \in \mathcal{M}_l(\Fq)$ runs over a complete set of $q^{l - \deg d}$ representatives of every residue class modulo $d$ whenever $\deg d \le l$. For part~\textup{(c)}, since $(C^2 + T)' = 1$, every $C^2 + T$ is monic squarefree of degree $2L$, so every monic divisor $d \mid (C^2 + T)$ of degree $D$ is squarefree and pairs bijectively with the squarefree divisor $d' = (C^2 + T)/d$ of degree $2L - D < L$. Hence
+\begin{align*}
+  \sum_{\substack{\deg d = D \\ d \text{ monic squarefree}}} \#\{C \in \ML : d \mid C^2 + T\}
+  &= \sum_{\substack{\deg d' = 2L - D \\ d' \text{ monic squarefree}}} \#\{C \in \ML : d' \mid C^2 + T\} \\
+  &= \sum_{\substack{\deg d' = 2L - D \\ d' \text{ monic squarefree}}} q^{L - (2L - D)} \\
+  &= (q^{2L-D} - q^{2L-D-1}) q^{D - L} = q^L - q^{L-1},
+\end{align*}
+using that the number of monic squarefree polynomials of degree $k \ge 2$ is $q^k - q^{k-1}$ and $2L - D \ge 2$. Since $\sum_{\deg d = D,\, \mu^2(d)=1} q^{L - D} = (q^D - q^{D-1}) q^{L - D} = q^L - q^{L-1}$ identically, we obtain $\sum_{\deg d = D,\, \mu^2(d)=1} R_L(d) = 0$.
+\end{proof}
+
+We now state and prove the central algebraic identity of the paper. Given a squarefree monic polynomial $m \in \Fq[T]$ of positive degree $M$, decompose it uniquely as $m = U^2 + T V^2$ (via inverse Frobenius on coefficients). Since $m' = V^2$, squarefreeness of $m$ is equivalent to $(U, V) = 1$, and $M \ge 1$ forces $V \ne 0$.
+
+\begin{proposition}[Master Kloosterman phase identity for arbitrary overlaps]\label{prop:master-phase}
+Let $q = 2^a$, $0 \ne H \in \Fq[T]$, $Q \in \Fq[T]$ monic of degree $e$, $c \in \Fq[T]$ with $\deg c < e$, and $l = L - e$. Let $m = U^2 + T V^2$ ($\deg m = M \ge 1$) and $n_1, n_2$ ($\deg n_1 = \deg n_2 = b$) be monic squarefree polynomials satisfying $(m n_1 n_2, Q) = (m, n_1 n_2) = 1$, and put
+\[
+  \ell := [n_1, n_2], \qquad
+  \Delta := M + b - l > 0, \qquad
+  K := k_1 \frac{\ell}{n_1} + k_2 \frac{\ell}{n_2}, \qquad
+  J := c + Q s_\ell,
+\]
+where $k_1, k_2 \in \Fq[T]$ satisfy $\deg k_i < \Delta$, $M, b \le l$, and $s_d \equiv Q^{-1}(c + H r_d) \pmod d$ is the root of Lemma~\ref{lem:sqrt-exact}\textup{(b)}. Assume $\deg H + \deg U < \deg V + l$ (which holds automatically for $M \le l$ and $l$ sufficiently large relative to $\deg H$, or whenever $M \le l$ and $H = 1$). Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \textup{(Unrestricted case $Q = 1$, $c = 0$.)} With a single modular inverse modulo the product $V\ell$ (including all repeated prime powers of $(V, \ell)$),
+  \begin{equation}\label{eq:master-phase}
+    e\!\left(\frac{k_1 H r_{m n_1}}{m n_1} + \frac{k_2 H r_{m n_2}}{m n_2}\right)
+    = e\!\left(\frac{H K\,\overline{U + V r_\ell}}{V \ell}\right),
+  \end{equation}
+  where $\overline{U + V r_\ell}$ denotes the inverse of $U + V r_\ell$ modulo $V\ell$. Moreover, the domain of inversion matches the required coprimality conditions identically:
+  \begin{equation}\label{eq:coprime-equiv}
+    (U + V r_\ell,\, V\ell) = 1
+    \quad\Longleftrightarrow\quad
+    (U, V) = 1 \text{ and } (m, \ell) = 1.
+  \end{equation}
+  \item \textup{(Progression case, general $Q$.)} Assuming further $\deg H + \deg U \le \deg V + l - 1$ and $M \le l$, with a single modular inverse $\overline{m}$ modulo $Q V \ell$,
+  \begin{equation}\label{eq:master-phase-ap}
+    e\!\left(\frac{k_1 s_{m n_1}}{m n_1} + \frac{k_2 s_{m n_2}}{m n_2}\right)
+    = e\!\left(\frac{K(H U + V J)\,\overline{m}}{Q V \ell}\right).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove the coprimality equivalence~\eqref{eq:coprime-equiv}. Since $\ell \mid (r_\ell^2 + T)$, we have
+\[
+  (U + V r_\ell)^2 = U^2 + V^2 r_\ell^2 \equiv U^2 + T V^2 = m \pmod \ell.
+\]
+Hence for any irreducible $\pi \mid \ell$, $\pi \mid (U + V r_\ell) \iff \pi \mid m$. Meanwhile, for any irreducible $\pi \mid V$, $U + V r_\ell \equiv U \pmod \pi$, so $\pi \mid (U + V r_\ell) \iff \pi \mid U$. Combining these two equivalences proves~\eqref{eq:coprime-equiv}.
+
+Next, for part~\textup{(a)}, fix $n \in \{n_1, n_2\}$. Because $r_{mn}^2 \equiv T \pmod m$ and $m = U^2 + T V^2$, we have $(V r_{mn} + U)^2 = V^2 r_{mn}^2 + U^2 \equiv V^2 T + U^2 = m \equiv 0 \pmod m$. Since $m$ is squarefree, this forces $m \mid (V r_{mn} + U)$, so we may write $V r_{mn} = U + c_n m$ for a unique polynomial $c_n \in \Fq[T]$. On the other hand, since $n \mid \ell$ and $(m, n) = 1$, we have $r_{mn} \equiv r_n \equiv r_\ell \pmod n$, whence
+\[
+  c_n m = V r_{mn} + U \equiv U + V r_\ell \pmod{V n}.
+\]
+In $\Fq[T]/(Vn)$, observe that $(U + V r_\ell)^2 = U^2 + V^2 r_\ell^2 = m + V^2(r_\ell^2 + T) \equiv m \pmod{V n}$ (because $V \mid V^2$ and $n \mid \ell \mid (r_\ell^2 + T)$, so $Vn \mid V^2(r_\ell^2 + T)$!). Therefore $c_n (U + V r_\ell)^2 \equiv U + V r_\ell \pmod{Vn}$. Since $(U + V r_\ell, V n) = 1$ by~\eqref{eq:coprime-equiv}, canceling $U + V r_\ell$ yields
+\[
+  c_n \equiv \overline{U + V r_\ell} \pmod{V n}.
+\]
+Dividing $V r_{mn} = U + c_n m$ by $V m n$ gives the exact rational-function identity
+\[
+  \frac{H k_i r_{m n_i}}{m n_i}
+  = \frac{H k_i c_{n_i}}{V n_i} + \frac{H k_i U}{V m n_i}.
+\]
+Notice the degree of the error fraction: since $\deg k_i < M + b - l$, $\deg(m n_i) = M + b$, and $\deg H + \deg U < \deg V + l$, we have
+\[
+  \deg\!\left(\frac{H k_i U}{V m n_i}\right)
+  \le \deg H + (M + b - l - 1) + \deg U - (\deg V + M + b)
+  = \deg H + \deg U - \deg V - l - 1 \le -2,
+\]
+so $[T^{-1}](H k_i U / (V m n_i)) = 0$! Summing over $i = 1, 2$ and putting over the common denominator $V\ell$ (noting $c_{n_i} \equiv \overline{U + V r_\ell} \pmod{V n_i}$ implies $\frac{k_i c_{n_i}}{V n_i} \equiv \frac{k_i (\ell/n_i) \overline{U + V r_\ell}}{V \ell} \pmod{\Fq[T]}$) yields~\eqref{eq:master-phase} even before taking the trace!
+
+For part~\textup{(b)}, fix $n \in \{n_1, n_2\}$. By definition of $s_{mn}$, $Q s_{mn} \equiv c + H r_{mn} \pmod{mn}$, so multiplying by $V$ and adding $H U$ gives $Q V s_{mn} + c V + H U \equiv H(V r_{mn} + U) \equiv 0 \pmod m$ (since $m \mid V r_{mn} + U$ as above). Write
+\[
+  Q V s_{mn} + c V + H U = \tilde{c}_n m
+\]
+for a unique polynomial $\tilde{c}_n \in \Fq[T]$. Reducing modulo $Q V n$ and using $s_{mn} \equiv s_n \equiv s_\ell \pmod n$ gives $Q s_{mn} + c \equiv Q s_\ell + c = J \pmod{Q n}$, hence $V(Q s_{mn} + c) \equiv V J \pmod{Q V n}$, and therefore
+\[
+  \tilde{c}_n m \equiv H U + V J \pmod{Q V n}.
+\]
+Since $(m, Q V n) = 1$ (as $(m, Q) = (m, n) = 1$ and $(m, V) = (U^2, V) = 1$), we obtain $\tilde{c}_n \equiv (H U + V J)\overline{m} \pmod{Q V n}$. Dividing $Q V s_{mn} = (c V + H U) + \tilde{c}_n m$ by $Q V m n$ yields
+\[
+  \frac{k_i s_{m n_i}}{m n_i}
+  = \frac{k_i \tilde{c}_{n_i}}{Q V n_i} + \frac{k_i (c V + H U)}{Q V m n_i}.
+\]
+Check the degree of the two discarded fractions separately: since $\deg c \le e - 1$ and $\deg k_i \le M + b - l - 1$,
+\[
+  \deg\!\left(\frac{k_i c V}{Q V m n_i}\right)
+  = \deg\!\left(\frac{k_i c}{Q m n_i}\right)
+  \le (M + b - l - 1) + (e - 1) - (e + M + b) = -l - 2 \le -2,
+\]
+while by hypothesis $\deg H + \deg U \le \deg V + l - 1$,
+\[
+  \deg\!\left(\frac{k_i H U}{Q V m n_i}\right)
+  \le (M + b - l - 1) + (\deg V + l - 1) - (e + \deg V + M + b)
+  = -e - 2 \le -2.
+\]
+Thus $[T^{-1}]$ vanishes identically on both error fractions (with no hypothesis on $e$ beyond $l \ge 0$). Summing over $i = 1, 2$ modulo $\Fq[T]$ proves~\eqref{eq:master-phase-ap}.
+\end{proof}
+
+%======================================================================
+\section{Super-Halfway Dispersion, Iwaniec Sieve Transfer, and \texorpdfstring{$\tau_3$}{tau3}}\label{sec:dispersion}
+%======================================================================
+
+\subsection{Proof of Theorem~\ref{thm:dispersion}}
+\begin{proof}[Proof of Theorem~\ref{thm:dispersion}]
+If $M + b \le l$, then $R_{L,Q}(mn) = 0$ identically by Lemma~\ref{lem:sqrt-exact}\textup{(b)}, so $S_Q(M, b) = 0$. Assume therefore that $\Delta := M + b - l > 0$, with $M, b \le l$ and $e < L/2$ (so $l > L/2$). Note that $M \ge \Delta \ge 1$, so every squarefree $m = U^2 + T V^2$ of degree $M$ has $V \ne 0$.
+
+For each squarefree $d = mn$ of degree $M + b > l$ coprime to $Q$, expanding the indicator of $X \equiv s_d \pmod d$ for $X = T^l + X_0 \in \mathcal{M}_l(\Fq)$ ($X_0 \in \Fq[T]_{<l}$) by additive Poisson summation over $k \in \Fq[T]$ gives
+\[
+  R_{L,Q}(d)
+  = \frac{1}{|d|} \sum_{\substack{0 \ne k \in \Fq[T] \\ \deg k < \Delta}}
+    q^l\, e\!\left(\frac{k (s_d - T^l)}{d}\right)
+  = q^{-\Delta} \sum_{\substack{0 \ne k \in \Fq[T] \\ \deg k < \Delta}}
+    e\!\left(\frac{k T^l}{d}\right) e\!\left(\frac{k s_d}{d}\right).
+\]
+Observe that for monic $d$ of degree $M + b$ and $\deg k < \Delta = M + b - l$, the monic-interval phase $e(k T^l / d)$ depends only on $k$ and the top $\Delta$ coefficients of $d$—in fact, $k T^l / d = k T^{l - M - b} + O(T^{-2})$ has $[T^{-1}](k T^l / d) = [T^{\Delta - 1}] k$ whenever $\deg d = M + b$ is monic! Thus $e(k T^l / d)$ depends \emph{only} on $k$ (and $M, b, l$), causing zero coupling with $U$ or $m$!
+
+Applying Cauchy--Schwarz in $m$ (at cost $\le q^M$) gives
+\[
+  |S_Q(M, b)|^2 \le q^M \sum_{m, n_1, n_2} \beta_{n_1}\overline{\beta_{n_2}} R_{L,Q}(m n_1) R_{L,Q}(m n_2).
+\]
+Notice that before taking frequency-by-frequency absolute values, the entire diagonal $n_1 = n_2$ contributes $q^M \sum_{m, n} |R_{L,Q}(mn)|^2 \ll q^{M + l + o(L)}$ since each of the $q^l$ outputs has $q^{o(L)}$ divisors. Expanding the square via Poisson summation over $n_1, n_2$ (monic squarefree of degree $b$ coprime to $Q$) and $0 \ne k_1, k_2$ of degree $< \Delta$ yields
+\begin{equation}\label{eq:cs-expanded}
+  |S_Q(M, b)|^2
+  \le q^{M - 2\Delta} \sum_{n_1, n_2} \sum_{\substack{0 \ne k_1, k_2 \\ \deg k_i < \Delta}}
+      \left|\sum_{\substack{m = U^2 + T V^2 \in \mathcal{M}_M \\ (m, Q\ell) = 1,\; (U, V) = 1}}
+      e\!\left(\frac{K(H U + V J)\,\overline{m}}{Q V \ell}\right)\right|,
+\end{equation}
+where we invoked Proposition~\ref{prop:master-phase}\textup{(b)} (noting that $\deg U \le M/2 \le l/2$ gives $\deg H + \deg U < \deg V + l$ for all sufficiently large $L$, while bounded $L$ is absorbed into $\ll_{q,H}$).
+
+We split the sum in~\eqref{eq:cs-expanded} into three contributions:
+
+\medskip
+\noindent\emph{1. Principal-frequency resonance ($K = 0$).}
+Write $n_1 = g a_1$ and $n_2 = g a_2$ with $g := (n_1, n_2)$, $(a_1, a_2) = 1$, and $\deg a_1 = \deg a_2 = j \in [0, b]$ (so $\deg g = b - j$). Then $K = k_1 a_2 + k_2 a_1$. Because $(a_1, a_2) = 1$,
+\[
+  K = 0 \quad\Longleftrightarrow\quad k_1 = a_1 u,\;\; k_2 = a_2 u
+\]
+for a common nonzero polynomial $u \in \Fq[T]$ of degree $< \Delta - j$. In particular, $K = 0$ can occur \emph{off the diagonal} ($n_1 \ne n_2$) whenever $1 \le j < \Delta$ (for example, $a_1 = T, a_2 = T+1, g = T^2+T+1, k_1 = T, k_2 = T+1$ over $\Ft$). For each $0 \le j < \Delta$, the number of tuples $(g, a_1, a_2, u)$ is at most $q^{b - j} \cdot q^{2j} \cdot q^{\Delta - j} = q^{b + \Delta}$. Bounding the inner $m$-sum trivially by $q^M$, the total contribution of $K = 0$ (including the principal frequencies on the diagonal $n_1 = n_2$) to~\eqref{eq:cs-expanded} is
+\[
+  \ll q^{M - 2\Delta} \cdot q^M \cdot \Delta\, q^{b + \Delta}
+  = \Delta\, q^{2M + b - \Delta}
+  = \Delta\, q^{M + l} \le q^{M + l + o(L)}.
+\]
+
+\medskip
+\noindent\emph{2. Nonprincipal frequencies ($K \ne 0$), incomplete $U$-interval ($w < \deg(Q V \ell)$).}
+Fix $n_1, n_2, k_1, k_2$ with $K \ne 0$, and fix $V$: when $M$ is odd, $V$ is monic of exact degree $v = (M - 1)/2$; when $M$ is even, we sum over all $0 \le v \le (M - 2)/2$ and all nonzero leading coefficients $\lc(V) \in \Fq^\times$ (fixing $\lc(V)$ inside the inner sum). As $m = U^2 + T V^2$ ranges over $\mathcal{M}_M(\Fq)$, the polynomial $U$ ranges uniformly over an affine polynomial interval of $\Fq$-dimension
+\[
+  w = \begin{cases}
+    M/2 & \text{if $M$ is even ($U$ monic of degree $M/2$),} \\
+    (M+1)/2 & \text{if $M$ is odd ($\deg U \le (M-1)/2$).}
+  \end{cases}
+\]
+By~\eqref{eq:coprime-equiv}, the coprimality condition $(m, Q\ell) = (U, V) = 1$ is equivalent to $(U^2 + T V^2, Q) = 1$ and $(U + V r_\ell, V\ell) = 1$, which is purely a congruence condition on $U \bmod Q V \ell$. Factor $V = V_Q V'$ where $V_Q$ is the $Q$-primary part of $V$ (supported on primes dividing $Q$) and $(V', Q) = 1$.
+
+When $w < \deg(Q V \ell)$, the image of the $U$-interval in $\Fq[T]/(Q V \ell)$ is an affine additive subspace whose indicator has normalized additive Fourier $\ell^1$-norm equal to $1$. Completing the sum introduces an arbitrary linear additive twist $e(\lambda U / (Q V \ell))$, and CRT factors the complete sum across prime powers $\pi^s \parallel Q V \ell$:
+\begin{itemize}[leftmargin=2em]
+  \item At primes $\pi \mid Q$ (covering $Q V_Q$): bound the complete sum trivially by $|Q V_Q|_\pi$.
+  \item At primes $\pi \nmid Q$: since $J = c + Q s_\ell \equiv H r_\ell \pmod \ell$ and $(U + V r_\ell)^2 \equiv m \pmod{V'\ell}$, we have $H U + V J \equiv H(U + V r_\ell) \pmod{V'\ell}$, so the rational phase at $\pi \mid V'\ell$ simplifies identically to a unit multiple of the Kloosterman phase $H K \overline{U + V r_\ell} / (V'\ell)$!
+  \begin{itemize}[leftmargin=1.5em]
+    \item If $\pi \parallel V'\ell$ (multiplicity $1$) and $\pi \nmid H K$, the complete twisted Kloosterman sum over $\Fq[T]/(\pi)$ satisfies the characteristic-$2$ Weil bound $\le 2 |\pi|^{1/2}$.
+    \item If $\pi^s \parallel V'\ell$ with $s \ge 2$ (which happens either when $\pi^2 \mid V'$ or when $\pi \mid (V', \ell)$) or when $\pi \mid H K$, use the trivial bound $\le |\pi|^s$.
+  \end{itemize}
+\end{itemize}
+Relative to the square-root baseline $|Q V \ell|^{1/2} = q^{(e + v + \deg\ell)/2}$, the excess factor at each prime is:
+\begin{itemize}[leftmargin=2em]
+  \item $|Q|^{1/2} |V_Q|^{1/2}$ from primes dividing $Q$;
+  \item at most $|\pi|^{(s+1)/2}$ whenever $\pi \mid \ell$ and $\pi^s \parallel V'$ ($s \ge 1$);
+  \item at most $|\pi|^{s/2}$ whenever $\pi \nmid Q\ell HK$ and $\pi^s \parallel V'$ ($s \ge 2$);
+  \item at most $|\pi|^{s/2}$ whenever $\pi \mid H K$ and $\pi^s \parallel V'\ell$.
+\end{itemize}
+Summing over all $V$ of degree $v$ (noting that divisibility by $\pi^s \mid V$ has density $\le |\pi|^{-s}$ on polynomials of degree $v$, and multiplying nonnegative divisor majorants requires no independence assumption):
+\begin{itemize}[leftmargin=2em]
+  \item for $\pi \mid Q$, $\sum_{s \ge 0} |\pi|^{s/2} |\pi|^{-s} = (1 - |\pi|^{-1/2})^{-1}$, whose product over $\pi \mid Q$ is $q^{o(L)}$;
+  \item for $\pi \mid \ell$, $1 + \sum_{s \ge 1} |\pi|^{(s+1)/2} |\pi|^{-s} = 1 + O_q(1)$, whose product over $\pi \mid \ell$ is $q^{o(L)}$;
+  \item for $\pi \nmid Q\ell HK$, $1 + \sum_{s \ge 2} |\pi|^{s/2} |\pi|^{-s} = 1 + O_q(|\pi|^{-1})$, whose product up to degree $v$ is polynomial in $L$;
+  \item for $\pi \mid H K$ with $\pi \nmid \ell$, $\sum_{s \ge 0} |\pi|^{s/2} |\pi|^{-s} = O_q(1)$, contributing $q^{o(L)}$.
+\end{itemize}
+Thus summing the completed incomplete $U$-sum over all $V$ of degree $v$ gives
+\begin{equation}\label{eq:V-sum-incomplete}
+  \ll_{q,H} q^{e + 3v/2 + o(L)}\, |\ell|^{1/2}\, |(\ell, H K)|^{1/2}.
+\end{equation}
+Now bound $|(\ell, H K)| \le |H| \cdot |(\ell, K)|$. Writing $n_1 = g a_1$, $n_2 = g a_2$ with $(a_1, a_2) = 1$, we have $\ell = g a_1 a_2$ and $K = k_1 a_2 + k_2 a_1$. Because $a_1, a_2$ are coprime and squarefree, $(a_1, K) = (a_1, k_1 a_2) = (a_1, k_1)$ and $(a_2, K) = (a_2, k_2)$, whence
+\[
+  |(\ell, K)| \le |g|\, |(a_1, k_1)|\, |(a_2, k_2)|.
+\]
+For any fixed nonzero $k_i$, summing $|(a_i, k_i)|^{1/2}$ over monic $a_i$ of degree $j$ gives $\le \sum_{d \mid k_i} |d|^{1/2} q^{j - \deg d} \le \tau(k_i) q^j = q^{j + o(L)}$. Therefore, for fixed $k_1, k_2$ (with $K \ne 0$),
+\begin{align*}
+  \sum_{\deg n_1 = \deg n_2 = b} |\ell|^{1/2}\, |(\ell, H K)|^{1/2}
+  &\le |H|^{1/2} \sum_{j = 0}^b \sum_{\deg g = b - j} |g| \sum_{\deg a_1 = \deg a_2 = j} |a_1 a_2|^{1/2} |(a_1, k_1)(a_2, k_2)|^{1/2} \\
+  &\ll_H q^{3b + o(L)}.
+\end{align*}
+Summing~\eqref{eq:V-sum-incomplete} over $v \le M/2$ gives $q^{e + 3M/4 + 3b + o(L)}$ per pair $(k_1, k_2)$; summing over the $\le q^{2\Delta}$ pairs $(k_1, k_2)$ cancels $q^{-2\Delta}$ in~\eqref{eq:cs-expanded}, and multiplying by the outer Cauchy--Schwarz factor $q^M$ yields
+\[
+  \ll_{q,H} q^{\frac{7}{4}M + 3b + e + o(L)}.
+\]
+
+\medskip
+\noindent\emph{3. Nonprincipal frequencies ($K \ne 0$), complete $U$-interval ($w \ge \deg(Q V \ell)$).}
+When $w \ge \deg(Q V \ell)$, every residue modulo $Q V \ell$ occurs with exact multiplicity $q^{w - \deg(Q V \ell)}$, and there is no Fourier completion twist. At the $Q$-primary part $Q V_Q$, the trivial bound $|Q V_Q|$ cancels against the multiplicity denominator $|Q V_Q|^{-1}$. At the coprime part $V' \ell$, as $U$ runs over $\Fq[T]/(V'\ell)$ with $(U + V r_\ell, V'\ell) = 1$, $y := \overline{U + V r_\ell}$ runs uniformly over $(\Fq[T]/(V'\ell))^\times$, producing the exact Ramanujan sum $c_{V'\ell}(H K)$ of absolute value $\le |(H K, V'\ell)|$. Grouping $V = A V'$ by its $Q$-primary part $A := V_Q$ ($\deg A \le v$): the number of possible $Q$-primary polynomials $A$ of degree $\le v$ is at most $\binom{v + \omega(Q)}{\omega(Q)} = q^{o(L)}$ (since $\omega(Q) \ll_q L/\log L$), and for each fixed $A$ and $d \mid H K$ (setting $h := d/(d, \ell)$), the sum of $1/|V'|$ over $V'$ of degree $v - \deg A$ divisible by $h$ is $O_q(1/|h|)$. Hence
+\begin{align*}
+  \sum_{\deg V = v} q^{w - \deg(V'\ell)} |(H K, V'\ell)|
+  &\le q^{w - \deg\ell} \sum_{\substack{A \text{ $Q$-primary} \\ \deg A \le v}}
+       \sum_{d \mid H K} |d|\, \sum_{\substack{\deg V' = v - \deg A \\ (d / (d, \ell)) \mid V'}} \frac{1}{|V'|} \\
+  &\ll_{q,H} q^{w + o(L)} \frac{|(H K, \ell)|}{|\ell|}.
+\end{align*}
+Now sum $|(H K, \ell)| / |\ell|$ over $n_1, n_2$ of degree $b$ (for fixed $k_1, k_2$ with $K \ne 0$): write $n_1 = g a_1$, $n_2 = g a_2$ as above, so $K = k_1 a_2 + k_2 a_1$ is independent of $g$ and $|(K, \ell)| \le |(K, g)|\,|(k_1, a_1)|\,|(k_2, a_2)|$. Holding $a_1, a_2$ fixed first, $\sum_{\deg g = b - j} |(K, g)| / |g| \le \tau(K) = q^{o(L)}$; next summing $|(k_1, a_1)|/|a_1|$ and $|(k_2, a_2)|/|a_2|$ over $a_1, a_2$ of degree $j$ gives $\le \tau(k_1)\tau(k_2) = q^{o(L)}$. Summing over $v \le M/2$ and over $(k_1, k_2)$ (canceling $q^{-2\Delta}$) and multiplying by the outer Cauchy factor $q^M$ yields
+\[
+  \ll_{q,H} q^{M + w + o(L)} = q^{\frac{3}{2}M + o(L)}.
+\]
+Combining the three regimes establishes~\eqref{eq:dispersion}. Finally, for $e \le \gamma L$ ($0 \le \gamma < 1/5$), we have $l = L - e \ge (1 - \gamma)L$. Setting $M \le (1 - \gamma - \varepsilon)L$ and $b \le (\frac{1}{12} - \frac{5}{12}\gamma - \varepsilon)L$ gives (at the worst case $e = \gamma L$, $l = (1 - \gamma)L$): $M + l \le 2l - \varepsilon L$, $\frac{7}{4}M + 3b + e \le 2l - \frac{19}{4}\varepsilon L$, and $\frac{3}{2}M \le \frac{3}{2}l \le 2l - \frac{2}{5}L$, yielding a uniform saving $q^{l - (\varepsilon/2)L + o(L)}$ in $|S_Q(M, b)|$. The total level $M + b$ reaches $\frac{13 - 17\gamma}{12}L - 2\varepsilon L$, which relative to output degree $2L$ is $\alpha < \frac{13 - 17\gamma}{24}$ (strictly $> 1/2$ precisely when $\gamma < 1/17$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:landau-p2}: Richert weights and exact quadrature certificates}
+\begin{proof}[Proof of Theorem~\ref{thm:landau-p2}]
+By~\eqref{eq:B-decomp}, write $B = B_0^2 + T H^2$ ($H \ne 0$) and translate $C \mapsto C + B_0$ (for $L > \deg B_0$) so that $C^2 + B$ becomes $C^2 + T H^2$ on the progression $C \equiv c \pmod Q$ ($\deg c < e = \deg Q \le \gamma L$, $(c^2 + TH^2, Q) = 1$). Let $\mathcal{A} := \{(c + Q X)^2 + T H^2 : X \in \mathcal{M}_l(\Fq)\}$ ($|\mathcal{A}| = q^l$, $l = L - e$). Every element $G \in \mathcal{A}$ has degree $2L$ and derivative $G' = H^2$, so any prime $\pi$ with $\pi^2 \mid G$ must divide $H$; hence once $L$ is large enough that $z := q^{2L/v_0}$ exceeds $|H|$, every element $G \in \mathcal{A}$ with $(G, P(z)) = 1$ (where $P(z) := \prod_{\deg\pi < 2L/v_0,\, \pi \nmid Q} \pi$) is automatically \emph{squarefree} (note $(G, Q) = 1$ automatically by admissibility $(c^2 + T H^2, Q) = 1$!).
+
+Choose fixed rational sieve parameters $(\alpha, u_0, v_0)$:
+\begin{itemize}[leftmargin=2em]
+  \item Unrestricted ($Q = 1$, $\gamma = 0$): $\alpha = \frac{27}{50} = 0.54$, $u_0 = \frac{101}{50} = 2.02$, $v_0 = 9$, with factor caps $M_{\max} = 0.995 L$, $b_{\max} = 0.085 L$ (total level $1.08 L = 2\alpha L$, and the three exponents in~\eqref{eq:dispersion} divided by $L$ are at most $1.995, 1.99625, 1.4925 < 2$).
+  \item Progression ($0 \le \gamma < \frac{14}{2125}$): $\alpha = \frac{537}{1000} = 0.537$, $u_0 = \frac{101}{50} = 2.02$, $v_0 = 9$. Since $\gamma < 14/2125$, both $2\alpha = 1.074 < \frac{13 - 17\gamma}{12}$ and $2/u_0 = 100/101 < 1 - \gamma$ hold with strict slack, allowing factor caps $M_{\max} < l$ and $b_{\max}$ satisfying $M_{\max} + b_{\max} = 2\alpha L$ and $\frac{7}{4}M_{\max} + 3b_{\max} + e < (2 - 2\delta)l$ for a uniform $\delta = \delta(\gamma) > 0$.
+\end{itemize}
+On every $G \in \mathcal{A}$ with $(G, P(z)) = 1$, attach Richert's elementary logarithmic weight~\cite{Ric69}:
+\[
+  W(G) := (3 - u_0) - \sum_{\substack{\pi \mid G \\ 2L/v_0 \le \deg\pi < 2L/u_0}} \left(1 - \frac{u_0 \deg\pi}{2L}\right).
+\]
+Since $G$ is squarefree of degree $2L$ with $\deg P^-(G) \ge 2L/v_0$, we have $\sum_{\pi \mid G} \deg\pi = 2L$, so
+\[
+  \sum_{\substack{\pi \mid G \\ \deg\pi < 2L/u_0}} \left(1 - \frac{u_0 \deg\pi}{2L}\right)
+  \ge \sum_{\pi \mid G} \left(1 - \frac{u_0 \deg\pi}{2L}\right)
+  = \Omega(G) - u_0,
+\]
+whence $W(G) \le 3 - \Omega(G)$! Thus $W(G) > 0$ implies $\Omega(G) \le 2$ (and $W(G) \le 3 - u_0$), so
+\begin{multline}\label{eq:richert-lb}
+  (3 - u_0)\, \#\bigl\{G \in \mathcal{A} : (G, P(z)) = 1,\; \Omega(G) \le 2\bigr\} \\
+  \ge (3 - u_0) S(\mathcal{A}, \mathcal{P}_Q, z)
+      - \sum_{2L/v_0 \le j < 2L/u_0} \left(1 - \frac{u_0 j}{2L}\right)
+        \sum_{\substack{\deg\pi = j \\ \pi \nmid Q}} S(\mathcal{A}_\pi, \mathcal{P}_Q, z),
+\end{multline}
+where $\mathcal{P}_Q := \{\pi \text{ monic irreducible} : \pi \nmid Q\}$.
+
+\emph{Degree-by-degree aggregation and Iwaniec's well-factorable linear sieve.}
+We invoke Iwaniec's linear sieve with a prescribed two-factor split~\cite[Theorem~1, eqs.~(7)--(9)]{Iwa80}: for any fixed accuracy parameter $\eta > 0$ and prescribed product split $D = M B$, the linear-sieve upper and lower bounds carry error terms expressed as a sum of $O_\eta(1)$ separated bilinear forms $\sum_{m < M,\, n < B} \alpha_m \beta_n r(mn)$ supported on squarefree $mn \mid P(z)$ (hence $(m, n) = (mn, Q) = 1$) with $1$-bounded coefficients $|\alpha_m|, |\beta_n| \le 1$.
+
+For the lower sieve $S(\mathcal{A}, \mathcal{P}_Q, z)$, we apply this theorem directly with factor caps $(M_{\max}, b_{\max})$. For each marked prime degree $j \in [2L/v_0, 2L/u_0)$, notice that $j < 2L/u_0 < M_{\max}$, so we aggregate the marked sequences $\mathcal{A}_\pi$ ($\deg\pi = j$, $\pi \nmid Q$) \emph{before} applying the upper linear sieve with residual caps $(M_{\max} - j, b_{\max})$. For every squarefree divisor $d \mid P(z)$ (which is coprime to every mark $\pi$ of degree $j \ge 2L/v_0$), the exact aggregated count is
+\[
+  \sum_{\substack{\deg\pi = j \\ \pi \nmid Q}} |\mathcal{A}_{\pi d}|
+  = q^l |d|^{-1} \sum_{\substack{\deg\pi = j \\ \pi \nmid Q}} |\pi|^{-1}
+    + \sum_{\substack{\deg\pi = j \\ \pi \nmid Q}} R_{L,Q}(\pi d).
+\]
+Thus each of the $O_\eta(1)$ bilinear remainder terms in Iwaniec's theorem splits into $O(L^2)$ exact degree boxes $(\deg m, \deg n)$ of the form $\sum_{\deg\pi = j,\, \pi \nmid Q} \sum_{\deg m = M',\, \deg n = b'} \alpha_m \beta_n R_{L,Q}(\pi m n)$. Merging $\pi$ into $m$ restores the exact long cap $\deg(\pi m) \le M_{\max}$ with coefficient $\widetilde{\alpha}_{m'} := \sum_{\pi m = m',\, \deg\pi = j} \alpha_m$ bounded uniformly by $|\widetilde{\alpha}_{m'}| \le 2L/j \le v_0 = 9$, keeping total remainder overhead at $O_\eta(L^2) = q^{o(L)}$ and avoiding any exponential triangle-inequality loss over marks $\pi$. Whenever the residual upper-sieve parameter $s_j := v_0(\alpha - j/(2L))$ falls below $2$, we lower the upper-sieve cutoff from $z$ to $z_j := q^{(\alpha - j/(2L))L}$ (the square root of the residual level), which preserves the asymptotic upper majorant $s F(s) = 2 e^{\gamma_E}$ on $0 < s \le 3$ while inflating the local sifting product by at most
+\[
+  \frac{V_Q(z_j)}{V_Q(z)}
+  = \prod_{\substack{\log_q z_j \le \deg\pi < \log_q z \\ \pi \nmid Q}} (1 - |\pi|^{-1})^{-1}
+  \le \frac{V(z_j)}{V(z)}
+  = (1 + o(1)) \frac{\log z}{\log z_j},
+\]
+where $V_Q(w) := \prod_{\deg\pi < \log_q w,\, \pi \nmid Q}(1 - |\pi|^{-1})$ and $V(w) := V_1(w)$.
+
+To justify invoking the integer formulation of Iwaniec's theorem~\cite[Theorem~1]{Iwa80} over $\Fq[T]$, we use a direct prime-label embedding: by the ordinary prime number theorem ($(q - 1)/\log q > 1$), for all sufficiently large $j$ there are strictly more rational primes in $[q^j, q^{j+1})$ than monic irreducibles of degree $j$ in $\Fq[T]$. Labeling each monic irreducible $\pi \in \mathcal{P}_Q$ injectively by a distinct rational prime (mapping all large-degree $j$ irreducibles into $[q^j, q^{j+1})$ and placing sieve cutoffs at whole degree blocks) preserves all squarefree divisibility relations identically, carries exact density $q^{-\deg\pi}$ satisfying the dimension-one product condition by the prime polynomial theorem (with partial degree-block logarithmic error $O_q(1/j)$), and gives the one-way implication that a label-product cap $q^B$ forces a polynomial degree cap $\le B + O_q(1)$. Removing sieve primes dividing $Q$ preserves the dimension-one upper product inequality, satisfies the uniform lower bound $V_Q(z) \ge V(z) \gg_q L^{-1}$ (whence $q^l V_Q(z) \gg_q q^l / L$), and removes marked-prime debits for $\pi \mid Q$.
+
+\emph{Exact outward-rounded quadrature certificates.}
+Put $f_0(s) := \frac{s f(s)}{2 e^{\gamma_E}}$ and $F_0(s) := \frac{s F(s)}{2 e^{\gamma_E}}$, where $f, F$ are the standard linear-sieve functions satisfying $F_0(s) = 1$ on $(0, 3]$, $f_0(s) = 0$ on $(0, 2]$, $f_0'(s) = F_0(s-1)/(s-1)$ for $s > 2$, and $F_0'(s) = f_0(s-1)/(s-1)$ for $s > 3$ (both increasing). By the prime polynomial theorem and the uniform ratio bound $V_Q(z_j)/V_Q(z) \le (1 + o(1))\log z / \log z_j$, dividing the main term of~\eqref{eq:richert-lb} by $2 e^{\gamma_E} q^l V_Q(z) / (\alpha v_0) \gg_q q^l / L$ yields a uniform lower bound $\mathcal{C}(\alpha, u_0, v_0) - o(1)$, where
+\begin{equation}\label{eq:richert-margin}
+  \mathcal{C}(\alpha, u_0, v_0)
+  := (3 - u_0) f_0(\alpha v_0)
+     - \int_{1/v_0}^{1/u_0} \frac{\alpha(1 - u_0 t)\, F_0\bigl(v_0(\alpha - t)\bigr)}{t(\alpha - t)}\,dt.
+\end{equation}
+We certify strict positivity of $\mathcal{C}(\alpha, u_0, v_0)$ via exact outward-rounded integer arithmetic (implemented in \texttt{verify\_paper\_C.py}): on mesh $1/J_{\mathrm{fn}}$ with integer scale $Q_{\mathrm{sc}} = 10^{12}$, initialize $f_0^-(i) = f_0^+(i) = 0$ ($0 \le i \le 2 J_{\mathrm{fn}}$) and $F_0^-(i) = F_0^+(i) = Q_{\mathrm{sc}}$ ($0 \le i \le 3 J_{\mathrm{fn}}$), and advance by the monotone endpoint recurrences
+\begin{align*}
+  f_0^-(i+1) &= f_0^-(i) + \left\lfloor \frac{F_0^-(i - J_{\mathrm{fn}})}{i + 1 - J_{\mathrm{fn}}} \right\rfloor, &
+  f_0^+(i+1) &= f_0^+(i) + \left\lceil \frac{F_0^+(i + 1 - J_{\mathrm{fn}})}{i - J_{\mathrm{fn}}} \right\rceil \quad (i \ge 2 J_{\mathrm{fn}}), \\
+  F_0^-(i+1) &= F_0^-(i) + \left\lfloor \frac{f_0^-(i - J_{\mathrm{fn}})}{i + 1 - J_{\mathrm{fn}}} \right\rfloor, &
+  F_0^+(i+1) &= F_0^+(i) + \left\lceil \frac{f_0^+(i + 1 - J_{\mathrm{fn}})}{i - J_{\mathrm{fn}}} \right\rceil \quad (i \ge 3 J_{\mathrm{fn}}),
+\end{align*}
+which rigorously enclose $f_0^-(i) \le Q_{\mathrm{sc}} f_0(i/J_{\mathrm{fn}}) \le f_0^+(i)$ and $F_0^-(i) \le Q_{\mathrm{sc}} F_0(i/J_{\mathrm{fn}}) \le F_0^+(i)$ because $f_0, F_0$ are increasing and $(s-1)^{-1}$ is decreasing. Subdividing $[1/v_0, 1/u_0]$ into $J_{\mathrm{int}}$ equal cells $[a, b]$ and bounding each cell upward by $\lceil (b - a)\alpha(1 - u_0 a) F_0^+(\lceil v_0(\alpha - a) J_{\mathrm{fn}}\rceil) / (a(\alpha - b))\rceil$ gives:
+\begin{itemize}[leftmargin=2em]
+  \item At $(\alpha, u_0, v_0) = (27/50, 101/50, 9)$ ($J_{\mathrm{fn}} = J_{\mathrm{int}} = 10{,}000$, $Q_{\mathrm{sc}} = 10^{12}$):
+\begin{align*}
+  (3 - u_0) f_0(4.86) &\ge \frac{66{,}680{,}945{,}086{,}147}{50 \cdot 10^{12}}, \qquad
+  \text{debit} \le \frac{1{,}319{,}417{,}083{,}447}{10^{12}}, \\
+  \mathcal{C} &\ge \mathbf{0.01420181827594} > 0.
+\end{align*}
+  \item At $(\alpha, u_0, v_0) = (537/1000, 101/50, 9)$ (for progressions $\gamma < 14/2125$; $J_{\mathrm{fn}} = 5{,}000$, $J_{\mathrm{int}} = 50{,}000$, $Q_{\mathrm{sc}} = 10^{12}$):
+  \[
+    \text{credit} \ge \frac{1{,}325{,}923{,}355{,}091}{10^{12}}, \quad
+    \text{debit} \le \frac{1{,}325{,}279{,}874{,}637}{10^{12}}, \quad
+    \mathcal{C} \ge \frac{643{,}480{,}454}{10^{12}} > 0.
+  \]
+\end{itemize}
+Choosing the accuracy parameter $\eta$ of Iwaniec's sieve small enough to absorb less than $\frac{1}{2}\mathcal{C}$ and applying Theorem~\ref{thm:dispersion} to make all $O_\eta(L^2)$ bilinear remainders $O_{q,B,\eta}(q^{l - \delta L})$ yields~\eqref{eq:landau-p2}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:tau3}}
+\begin{proof}[Proof of Theorem~\ref{thm:tau3}]
+For $G = C^2 + T$, $G' = 1$, so $G$ is always monic squarefree of degree $2L$, and $\tau_3(G)$ counts ordered triples $(a, b, c)$ of pairwise coprime monic squarefree polynomials with $a b c = G$. Notice first that the three regions
+\begin{align*}
+  T_c &:= \{\deg a + \deg b < L\} = \{\deg c > L\}, \\
+  T_a &:= \{\deg b + \deg c < L\} = \{\deg a > L\}, \\
+  T_b &:= \{\deg c + \deg a < L\} = \{\deg b > L\}
+\end{align*}
+are pairwise disjoint (at most one factor of a degree-$2L$ polynomial can have degree $> L$!), and on each of them exact counting (Lemma~\ref{lem:sqrt-exact}\textup{(b)}) yields $(\frac{1}{2} + o(1))\fraka_q q^L L^2$, establishing the true elementary baseline $\frac{3}{2}\fraka_q$.
+
+Now consider the compact dispersion wing
+\[
+  W_\varepsilon^{(a)} := \Bigl\{(a, b, c) : a b c = G,\;
+  \varepsilon L \le \deg a \le \Bigl(\tfrac{1}{12} - \varepsilon\Bigr)L,\;
+  (1 + \varepsilon)L - \deg a \le \deg b \le (1 - \varepsilon)L\Bigr\},
+\]
+together with its cyclic permutations $W_\varepsilon^{(b)}$ (where $b$ is the small factor) and $W_\varepsilon^{(c)}$ (where $c$ is the small factor). On $W_\varepsilon^{(a)}$, we have $\deg a < \frac{1}{12}L$, $\deg b < (1 - \varepsilon)L$, and $\deg c = 2L - \deg a - \deg b \in \bigl((1 + \varepsilon)L - \deg a,\, (1 - \varepsilon)L\bigr) \subset (\frac{11}{12}L, L)$. Consequently:
+\begin{itemize}[leftmargin=2em]
+  \item Every triple in $W_\varepsilon^{(a)} \cup W_\varepsilon^{(b)} \cup W_\varepsilon^{(c)}$ has all three factors of degree $< L$, so it is disjoint from $T_a \cup T_b \cup T_c$.
+  \item In each wing, \emph{precisely one} factor has degree $< \frac{1}{12}L$ (while the other two have degree $> \frac{11}{12}L$), so $W_\varepsilon^{(a)}, W_\varepsilon^{(b)}, W_\varepsilon^{(c)}$ are pairwise disjoint!
+\end{itemize}
+By positivity, summing over the six pairwise disjoint sets $T_a, T_b, T_c, W_\varepsilon^{(a)}, W_\varepsilon^{(b)}, W_\varepsilon^{(c)}$ gives a lower bound on $\sum_{C \in \ML} \tau_3(C^2 + T)$. On $W_\varepsilon^{(a)}$ (parametrized by $(m, n) := (b, a)$), every degree box $(M, b_0)$ satisfies $M \le (1 - \varepsilon)L$, $b_0 \le (\frac{1}{12} - \varepsilon)L$, and $\frac{7}{4}M + 3b_0 \le (2 - \frac{19}{4}\varepsilon)L$, so Theorem~\ref{thm:dispersion} (with $Q = 1, H = 1, \alpha_m = \beta_n = 1$) saves exponentially on the summed remainder; by cyclic symmetry the same holds on $W_\varepsilon^{(b)}$ and $W_\varepsilon^{(c)}$.
+
+For the normalized main-term density $\sum_{\deg m = M,\, \deg n = b_0,\, (m, n) = 1} \mu^2(m)\mu^2(n) q^{-M - b_0}$, substituting $(z/q, w/q)$ into the two-variable Euler product gives the generating function
+\begin{align*}
+  \sum_{M, b_0 \ge 0} \Bigl(\sum_{\substack{\deg m = M,\, \deg n = b_0 \\ (m, n) = 1}} \mu^2(m)\mu^2(n) q^{-M - b_0}\Bigr) z^M w^{b_0}
+  &= \prod_\pi \bigl(1 + (z/q)^{\deg\pi} + (w/q)^{\deg\pi}\bigr) \\
+  &= \frac{1}{(1 - z)(1 - w)} \prod_\pi \bigl(1 - (z/q)^{\deg\pi}\bigr)\bigl(1 - (w/q)^{\deg\pi}\bigr) \\
+  &\qquad\qquad\qquad\qquad \times \bigl(1 + (z/q)^{\deg\pi} + (w/q)^{\deg\pi}\bigr).
+\end{align*}
+Because each local factor in the remaining Euler product equals $1 + O((|z|^2 + |z||w| + |w|^2)/q^{2\deg\pi})$, it converges absolutely on any bidisc $|z|, |w| \le r$ with $1 < r < \sqrt{q}$, and evaluates at $(z, w) = (1, 1)$ to $\fraka_q = \prod_\pi (1 - |\pi|^{-1})^2(1 + 2|\pi|^{-1})$. Hence the $(M, b_0)$ coefficient converges uniformly to $\fraka_q$ as $\min(M, b_0) \to \infty$. Summing the areas of the three exact triangles ($3 \cdot \frac{1}{2}$) and three dispersion wings ($3 \cdot \frac{1}{2}(\frac{1}{12})^2 = \frac{1}{96}$) gives
+\[
+  \liminf_{L \to \infty} \frac{1}{q^L L^2} \sum_{C \in \ML} \tau_3(C^2 + T)
+  \ge \fraka_q \left(\frac{3}{2} + \frac{1}{96} - O(\varepsilon)\right)
+  = \left(\frac{145}{96} - O(\varepsilon)\right)\fraka_q.
+\]
+Letting $\varepsilon \to 0^+$ proves~\eqref{eq:tau3}.
+\end{proof}
+
+%======================================================================
+\section{Prime-Argument \texorpdfstring{$P^2 + B$}{P\string^2 + B} and the Mixed-Dimension Selberg Sieve}\label{sec:prime-arg}
+%======================================================================
+
+\subsection{Exact prime-input admissibility and binary forced factors}
+\begin{proof}[Proof of Theorem~\ref{thm:prime-arg}\textup{(a)}]
+For any monic irreducible $\pi \in \Fq[T]$ and $B = B_0^2 + T H^2$, Lemma~\ref{lem:sqrt-exact}\textup{(a)} gives $\pi \mid (P^2 + B) \iff P \equiv B_0 + H r_\pi \pmod \pi$. The unique root $u_\pi := B_0 + H r_\pi \bmod \pi$ is a unit in $\Fq[T]/(\pi)$ if and only if $\pi \nmid B$ (since $u_\pi^2 \equiv B \pmod \pi$). Hence among the $|\pi| - 1$ unit classes modulo $\pi$, the number of unit classes avoiding $\pi \mid (P^2 + B)$ is $|\pi| - 2$ when $\pi \nmid B$ and $|\pi| - 1$ when $\pi \mid B$. This count is strictly positive for every $\pi$ if and only if $|\pi| \ge 3$ whenever $\pi \nmid B$. For $q \ge 4$, every prime has $|\pi| \ge 4 > 2$, so admissibility is automatic. For $q = 2$, the primes of norm $2$ are precisely $T$ and $T + 1$, so admissibility is equivalent to $T(T + 1) \mid B$.
+
+For the sharp counterexample, set $W := T(T+1) \in \Ft[T]$ and $B_* := 1 + T W^2 = 1 + T^3(T+1)^2$. Since $B_*' = W^2 \ne 0$, $B_*$ is nonsquare. Every irreducible $P \in \IL(\Ft)$ of degree $L > 1$ is coprime to $W$, so $P \equiv 1 \pmod T$ and $P \equiv 1 \pmod{T+1}$, whence $P \equiv 1 \pmod W$. Writing $P = 1 + W U$ (with $U \ne 0$ since $\deg P > 1$) gives $P^2 = 1 + W^2 U^2$, so
+\[
+  P^2 + B_* = W^2(U^2 + T).
+\]
+Because $\deg(U^2 + T) = \max(2\deg U, 1) \ge 1$, the cofactor $U^2 + T$ is always nonconstant ($\Omega(U^2 + T) \ge 1$), forcing $\Omega(P^2 + B_*) = 4 + \Omega(U^2 + T) \ge 5$ identically! Equality $\Omega = 5$ is attained at $P = T^2 + T + 1$ ($U = 1$, $U^2 + T = T + 1$). This sharp lower bound rules out an unrestricted binary $P_4$ theorem.
+\end{proof}
+
+\subsection{Mixed-dimension Selberg upper sieve and unconditional \texorpdfstring{$P_4$}{P4}}
+\begin{proof}[Proof of Theorem~\ref{thm:prime-arg}\textup{(b)}]
+Assume $B$ is prime-input admissible. (For the exceptional case $B = T$ over $\Ft[T]$, every irreducible $P$ of degree $L > 1$ satisfies $P = 1 + (T+1)U$, so $P^2 + T = (T+1)(1 + (T+1)U^2)$ has exact valuation $v_{T+1}(P^2 + T) = 1$; we apply the exact argument below to the cofactor $(P^2 + T)/(T+1)$ of degree $2L - 1 < 2L$---using $N = 2L$ as an upper bound on cofactor degree---while retaining the congruence $C \equiv 1 \pmod{T+1}$ in the enlarged population, which halves the population size to $2^{L-1}$ and omits $T+1$ from both $V_1$ and $V_2$, canceling the factor $1 - 2^{-1} = 1/2$ in the Mertens ratio identically and yielding cofactor $P_4$ and raw $P_5$.)
+
+Let $N := 2L$ be the output degree, $z := q^{N/v}$, and consider the strong sequence $\mathcal{A}_{\mathrm{pr}} := \{P^2 + B : P \in \IL(\Fq)\}$ of size $|\mathcal{A}_{\mathrm{pr}}| = (1 + o(1))q^L/L$. For any monic irreducible $\pi$, let $g_1(\pi)$ denote its local density in $\mathcal{A}_{\mathrm{pr}}$ for large $L$:
+\[
+  g_1(\pi) := \begin{cases}
+    (|\pi| - 1)^{-1} & \text{if } \pi \nmid B, \\
+    0 & \text{if } \pi \mid B
+  \end{cases}
+\]
+(when $\pi \mid B$ and $L > \deg B$, every $P \in \IL(\Fq)$ satisfies $\pi \nmid P$ and hence $P^2 + B \equiv P^2 \not\equiv 0 \pmod\pi$). For any squarefree monic $d$ coprime to $B$, the unique root $u_d \equiv B_0 + H r_d \pmod d$ is a unit modulo $d$, so the prime polynomial theorem in arithmetic progressions (via the Riemann Hypothesis for Dirichlet $L$-functions over $\Fq[T]$) gives
+\[
+  \#\bigl\{P \in \IL(\Fq) : d \mid (P^2 + B)\bigr\}
+  = \frac{q^L}{L\,\varphi(d)} + O\!\left(\frac{\deg d + 1}{L}\,q^{L/2}\right).
+\]
+Summing errors over $\deg d \le (1/2 - \varepsilon)L$ yields an exponential saving, giving output-relative distribution level $a \uparrow 1/4$.
+
+To pass from $P_5$ to $P_4$ unconditionally at $q = 2$, we upper-bound the large marked-prime sums $\sum_{\deg\rho = t N} S(\mathcal{A}_{\mathrm{pr},\rho}, z)$ using a \emph{mixed-dimension Selberg upper sieve} (sharpening Kao's pure $2$-dimensional double sieve~\cite[§§5--6]{Kao16}): enlarge $P \in \IL(\Fq)$ to the superset of all monic $C \in \ML(\Fq)$ subject to $\rho \mid (C^2 + B)$ and having no prime factor of degree $\le R := \frac{1}{2}(b - t)N < L/2$ (this superset condition is strictly valid for an upper bound!), and sift $C(C^2 + B)$ with mixed local forbidden density $g_2(\pi)$ defined for \emph{all} monic irreducibles $\pi \ne \rho$:
+\[
+  g_2(\pi) := \begin{cases}
+    2/|\pi| & \text{if } \deg\pi < N/v \text{ and } \pi \nmid B \quad (C \equiv 0,\; u_\pi \pmod\pi), \\
+    1/|\pi| & \text{if } \deg\pi < N/v \text{ and } \pi \mid B \quad (C \equiv 0 \pmod\pi \text{ only}), \\
+    1/|\pi| & \text{if } \deg\pi \ge N/v \quad (C \equiv 0 \pmod\pi \text{ only}).
+  \end{cases}
+\]
+Observe the exact local identity at \emph{every} prime $\pi$ with $\deg\pi < N/v$ (including all primes $\pi \mid B$, such as $T$ and $T+1$ when $q = 2$!):
+\begin{itemize}[leftmargin=2em]
+  \item if $\pi \nmid B$: $\frac{1 - g_2(\pi)}{1 - g_1(\pi)} = \frac{1 - 2/|\pi|}{1 - 1/(|\pi| - 1)} = \frac{|\pi| - 1}{|\pi|} = 1 - |\pi|^{-1}$;
+  \item if $\pi \mid B$: $\frac{1 - g_2(\pi)}{1 - g_1(\pi)} = \frac{1 - 1/|\pi|}{1 - 0} = 1 - |\pi|^{-1}$.
+\end{itemize}
+Thus, defining $V_i(z) := \prod_{\deg\pi < N/v}(1 - g_i(\pi))$ ($i = 1, 2$), we obtain the exact identity $V_2(z) = V_1(z)\prod_{\deg\pi < N/v}(1 - |\pi|^{-1})$ with no omitted $\pi \mid B$ factors!
+
+For every modulus $\rho[d_1, d_2]$ with $\deg\rho + 2\deg d_i \le L = N/2$, the CRT count on all monic $C \in \ML(\Fq)$ is \emph{exact} (zero remainder!), giving enlarged output-relative level $b \uparrow 1/2$ and Selberg support degree $R = \frac{1}{2}(b - t)N$. Extending $g_2(\pi) = 1/|\pi|$ to all $\deg\pi \ge N/v$ leaves the Selberg denominator sum $G(z^y) = \sum_{\deg d \le y\log_q z} \mu^2(d)\prod_{\pi \mid d} \frac{g_2(\pi)}{1 - g_2(\pi)}$ truncated at $\deg d \le R = y\log_q z$ unchanged, while its Euler product $\prod_\pi \bigl(1 + \frac{g_2(\pi)}{1 - g_2(\pi)} q^{-s\deg\pi/(N/v)}\bigr)$ multiplied by $V_2(z)$ has Laplace transform (in units of $\log_q z = N/v$) converging as $N \to \infty$ (via the prime polynomial theorem, with the finitely many $\pi \mid B$ and $\rho$ contributing $o(1)$ to the normalized logarithm) to
+\[
+  \exp\!\left(2\int_0^1 \frac{e^{-sx} - 1}{x}\,dx + \int_1^\infty \frac{e^{-sx}}{x}\,dx\right)
+  = \frac{e^{-\gamma_E}}{s}\,\exp\!\left(\int_0^1 \frac{e^{-sx} - 1}{x}\,dx\right).
+\]
+Let $\rho_{\mathrm{D}}$ denote the Dickman function and put $I(y) := \int_0^y (y - s)\rho_{\mathrm{D}}(s)\,ds$. Since $\exp(\int_0^1 \frac{e^{-sx}-1}{x}\,dx)$ is the Laplace transform of $e^{-\gamma_E} \rho_{\mathrm{D}}$, continuity of the limiting distribution yields the uniform asymptotic $G(z^y) \sim V_2(z)^{-1} e^{-2\gamma_E} I(y)$ on the compact range $y = (b - t)v/2 \in [\frac{1}{2}(b - 1/u)v,\, \frac{1}{2}(b - 1/v)v]$ (bounded strictly away from $0$, eliminating both Euler constants simultaneously). Comparing the prime-input density $q^L/L$ against the exact Mertens ratio $V_2(z)/V_1(z) = \prod_{\deg\pi < N/v}(1 - |\pi|^{-1}) \sim e^{-\gamma_E} v / N$ introduces the normalization factor $c = 1/2$ (reflecting $\deg P = N/2$). Putting $f_0(s) = s f(s)/(2e^{\gamma_E})$ and $F_0(s) = s F(s)/(2e^{\gamma_E})$, the common-unit lower credit and hybrid marked-prime upper kernel are
+\begin{equation}\label{eq:mixed-selberg}
+  C_v := \frac{2 f_0(a v)}{a}, \qquad
+  K_v(t) := \min\!\left\{\frac{2 F_0\bigl((a - t)v\bigr)}{a - t},\; \frac{\frac{1}{2} v^2}{I\bigl((b - t)v/2\bigr)}\right\}
+\end{equation}
+(omitting the first branch for $t \ge a$), and the Richert $P_r$ objective $\mathcal{R}(u, v) := u + C_v^{-1} \int_{1/v}^{1/u} (1 - u t) K_v(t)\,\frac{dt}{t}$ certifies $\Omega(P^2 + B) \le r$ whenever $\mathcal{R}(u, v) < r + 1$.
+
+To certify $\mathcal{R}(u, v) < 5$ via outward-rounded integer arithmetic (in \texttt{verify\_paper\_C.py}, scale $Q_{\mathrm{sc}} = 10^{16}$, mesh $n = 8{,}000$, $J = 40{,}000$ cells), we enclose $f_0, F_0$ by the endpoint recurrences of Section~\ref{sec:dispersion} and compute a rigorous lower bound $I^-$ for $I(y)$ via Dickman's delay equation $y\rho_{\mathrm{D}}(y) = \int_{y-1}^y \rho_{\mathrm{D}}(s)\,ds$: initialize $D_i^- = Q_{\mathrm{sc}}$ ($0 \le i \le n$), advance $D_i^- = \lfloor (\sum_{j=i-n+1}^{i-1} D_j^-)/(i - 1)\rfloor$ for $i > n$ (valid because $\rho_{\mathrm{D}}$ is decreasing), and integrate twice using right endpoints for decreasing $\rho_{\mathrm{D}}$ and left endpoints for its increasing integral. Evaluating at strict levels $a = 0.24999 < 1/4$, $b = 0.49999 < 1/2$, $u = 3.118$, $v = 24.35$, $r = 4$ yields
+\[
+  \text{credit} \ge 257{,}266{,}373{,}105{,}858{,}239, \qquad
+  \text{debit} \le 242{,}288{,}199{,}784{,}822{,}457,
+\]
+with strict positive margin $14{,}978{,}173{,}321{,}035{,}782 > 0$, certifying
+\[
+  \mathcal{R}(3.118, 24.35)
+  \le 3.118 + 1.882 \cdot \frac{242{,}288{,}199{,}784{,}822{,}457}{257{,}266{,}373{,}105{,}858{,}239}
+  < 4.89043 < 5
+\]
+(i.e.\ $< 3.89043$ in Kao's shifted convention~\cite[Table~2]{Kao16}, strictly improving $3.9667$). Pre-sieving the finitely many primes dividing $B'$ ensures squarefreeness of surviving outputs, proving~\eqref{eq:prime-p4}.
+\end{proof}
+
+\subsection{Large-field \texorpdfstring{$P_3$}{P3} thresholds}
+\begin{proof}[Proof of Theorem~\ref{thm:prime-arg}\textup{(c)}]
+For fixed $q = 2^K$ and any monic squarefree $d \in \Fq[T]$ of degree $m < L$ with $(d, B) = 1$, Sawin's squarefree progression theorem~\cite[Lemma~8.15]{Saw21} (applied to the von Mangoldt function $\Lambda$, then discarding proper prime powers at exponentially smaller cost $O(q^{L/2})$) bounds the single-class error for the unique unit root $u_d \pmod d$ by
+\[
+  \left|\sum_{\substack{F \in \ML(\Fq) \\ F \equiv u_d \pmod d}} \Lambda(F) - \frac{q^L}{\varphi(d)}\right|
+  \ll_q L^{O(1)}\, q^{(L - m)/2}\, 2^m \binom{L + m}{L - m}
+\]
+(using $\binom{L + m - r}{L - m} \le \binom{L + m}{L - m}$ in Sawin's sum). Summing over all $\le q^m$ squarefree moduli $d$ of degree $m = (1 - x)L$ ($x \in (0, 1)$) gives total error
+\[
+  \ll_q L^{O(1)}\, q^{(L + m)/2}\, 2^m \binom{L + m}{L - m}
+  = q^{L + o(L)}\, 2^{\bigl(-\frac{K x}{2} + (2 - x) H_2(\frac{x}{2 - x}) + (1 - x)\bigr)L},
+\]
+where $H_2(t) := -t\log_2 t - (1 - t)\log_2(1 - t)$ is binary entropy. Thus the summed error over all squarefree moduli of degree $\le (1 - x)L$ saves an exponential power of $q^L$ whenever
+\begin{equation}\label{eq:sawin-entropy}
+  K > P(x) := \frac{2}{x}\!\left((2 - x) H_2\!\left(\frac{x}{2 - x}\right) + 1 - x\right),
+\end{equation}
+yielding output-relative distribution level $\alpha = (1 - x)/2$ (since $\deg(P^2 + B) = 2L$). For rational $x = a/b$,~\eqref{eq:sawin-entropy} is equivalent to the exact integer-power inequality
+\begin{equation}\label{eq:sawin-int-pow}
+  2^{K a} a^{2a} \bigl[2(b - a)\bigr]^{4(b - a)} > 2^{2(b - a)} (2b - a)^{2(2b - a)}.
+\end{equation}
+
+Greaves's weighted linear sieve~\cite{Gre86} applies to a dimension-$1$ sifting problem on outputs of degree $2L$ with distribution level $\alpha$ (and negligible contribution from repeated large prime factors, which holds here identically because every repeated prime of $P^2 + B$ divides the fixed derivative $B'$) and yields $\Omega(P^2 + B) \le 3$ whenever $\alpha^{-1} = 2/(1 - x) < 3 - 0.074267 = 2.925733$, i.e.\ $x < 0.316410\dots$. At $K = 12$ ($q = 4{,}096$) and $x = 31/100$, both $2/(1 - x) = 200/69 = 2.89855\dots < 2.925733$ and~\eqref{eq:sawin-int-pow} pass strictly. Moreover, setting $u := \frac{x}{2 - x} \in (0, 1)$ (strictly increasing in $x$) rewrites $P(x) = g(u) := \frac{2 H_2(u) + 1 - u}{u}$, whose exact derivative is
+\[
+  g'(u) = \frac{2\log_2(1 - u) - 1}{u^2} < 0 \qquad (0 < u < 1),
+\]
+so $P(x)$ is strictly decreasing on $(0, 1)$. Hence the failure of~\eqref{eq:sawin-int-pow} at $K = 11$ and $x = 8/25 = 0.32 > 0.316411$ proves $P(x) > 11$ throughout the entire Greaves range $x < 0.316411$.
+
+Using elementary Richert weights alone (avoiding Greaves), at $K = 13$ ($q = 8{,}192$) taking $x = 71/250 = 0.284$ gives $P(0.284) = 12.8646654\dots < 13$ (certified by~\eqref{eq:sawin-int-pow}) and exact output level $\alpha = (1 - 0.284)/2 = 179/500 = 0.358$ (with strict slack available at $x = 0.2806$, where $P(0.2806) = 12.9941998\dots < 13$ and $\alpha = 0.3597 > 179/500$). At $(\alpha, u, v, r) = (179/500, 283/100, 29/2, 3)$, the outward-rounded Richert certificate (\texttt{verify\_paper\_C.py}) yields a strict positive margin $(1{,}703{,}106{,}474{,}292 - 1{,}647{,}847{,}612{,}529)/10^{12} = 55{,}258{,}861{,}763/10^{12} > 0$, proving $\Omega(P^2 + B) \le 3$ for all $q \ge 2^{13}$.
+\end{proof}
+
+%======================================================================
+\section{Higher Frobenius \texorpdfstring{$C^p + B = P_{p+1}$}{C\string^p + B = P\_{p+1}} and Cubic Root Obstructions}\label{sec:frobenius}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:frobenius}]
+\emph{Part \textup{(a)}.} Let $p \ge 3$ be prime, $q = p^a$, and $B \in \Fq[T]$ satisfy $B' \ne 0$. For every monic squarefree $d \in \Fq[T]$, Frobenius $x \mapsto x^p$ is an automorphism of $\Fq[T]/(d) \cong \prod_{\pi \mid d} \Fq[T]/(\pi)$, so there is a unique class $r_d \in \Fq[T]/(d)$ with $r_d^p \equiv -B \pmod d$. Hence
+\[
+  \#\bigl\{C \in \ML(\Fq) : d \mid (C^p + B)\bigr\} = q^{L - \deg d}
+  \qquad (\deg d \le L),
+\]
+giving exact zero-remainder distribution level $\alpha = 1/p$ relative to output degree $p L$. Since $(C^p + B)' = B' \ne 0$, every repeated prime factor of $C^p + B$ divides the fixed polynomial $B'$, which is removed by pre-sieving once $L$ is large.
+
+Apply the elementary Richert linear sieve with parameters
+\[
+  \alpha := \frac{1}{p}, \qquad r := p + 1, \qquad u := p + \frac{1}{2}, \qquad v := 4p.
+\]
+Then $\alpha v = 4$, so $f_0(\alpha v) = f_0(4) = \int_2^4 \frac{dt}{t-1} = \log 3$, while for every $t \in [1/v, 1/u]$ we have $v(\alpha - t) \le v(\alpha - 1/v) = 3$, so $F_0(v(\alpha - t)) = 1$ identically! Computing the exact integral in~\eqref{eq:richert-margin} (replacing $3$ by $r + 1 = p + 2$) gives
+\begin{align*}
+  \mathcal{C}\!\left(\frac{1}{p}, p + \frac{1}{2}, 4p\right)
+  &= \frac{3}{2}\log 3 - \int_{1/(4p)}^{1/(p+1/2)} \frac{\frac{1}{p}\bigl(1 - (p + \frac{1}{2})t\bigr)}{t(\frac{1}{p} - t)}\,dt \\
+  &= \frac{3}{2}\log 3 - \int_{1/(4p)}^{1/(p+1/2)} \left(\frac{1}{t} + \frac{1 - \alpha u}{\alpha - t}\right) dt \\
+  &= \frac{3}{2}\log 3 - \log\!\left(\frac{4p}{p + 1/2}\right) - \left(1 - \frac{p + 1/2}{p}\right)\log\!\left(\frac{\frac{1}{p} - \frac{1}{4p}}{\frac{1}{p} - \frac{1}{p + 1/2}}\right).
+\end{align*}
+Observe that $1 - \frac{p + 1/2}{p} = -\frac{1}{2p} < 0$, while $\frac{1/p - 1/(4p)}{1/p - 1/(p+1/2)} = \frac{3(2p+1)}{4} > 1$, so the last term $-\left(-\frac{1}{2p}\right)\log\bigl(\frac{3(2p+1)}{4}\bigr) > 0$ is strictly positive! Moreover, $\frac{4p}{p + 1/2} < 4$. Therefore, for \emph{every} prime $p \ge 3$,
+\[
+  \mathcal{C}\!\left(\frac{1}{p}, p + \frac{1}{2}, 4p\right)
+  > \frac{3}{2}\log 3 - \log 4 = \frac{1}{2}\log\!\left(\frac{27}{16}\right) > 0!
+\]
+This strict uniform slack accommodates the small reduction $\alpha = 1/p - \varepsilon$ and sieve accuracy, proving~\eqref{eq:frob-pp1} (in particular, $C^3 + T = P_4$ over $\Fthree[T]$).
+
+\emph{Part \textup{(b)}.} Let $p = 3$ and write a squarefree monic $m \in \Fq[T]$ uniquely as $m = U_0^3 + T U_1^3 + T^2 U_2^3$. Note that $m' = U_1^3 + 2 T U_2^3 = (U_1 - z U_2)^3 \pmod m$ because $z^3 \equiv T \pmod m$ in characteristic~$3$. Since $m$ is squarefree, $(m, m') = 1$, so $U_1 - z U_2$ (and hence both $m'$ and $-(U_1 - z U_2)^2$) are units modulo $m$.
+
+Because $(U_0 + z U_1 + z^2 U_2)^3 = U_0^3 + z^3 U_1^3 + z^6 U_2^3 \equiv U_0^3 + T U_1^3 + T^2 U_2^3 = m \equiv 0 \pmod m$ and $m$ is squarefree, we have
+\begin{equation}\label{eq:cubic-lin}
+  U_0 + z U_1 + z^2 U_2 \equiv 0 \pmod m.
+\end{equation}
+Multiplying~\eqref{eq:cubic-lin} by $U_1$ and subtracting $U_2$ times $z \cdot \eqref{eq:cubic-lin}$ (using $z^3 \equiv T \pmod m$) eliminates $z^2$:
+\[
+  (U_0 U_1 - T U_2^2) + z(U_1^2 - U_0 U_2) \equiv 0 \pmod m.
+\]
+Moreover, using~\eqref{eq:cubic-lin} to replace $U_0$ by $-z U_1 - z^2 U_2$ gives
+\[
+  U_0 U_2 - U_1^2 \equiv (-z U_1 - z^2 U_2) U_2 - U_1^2 = -(U_1^2 + z U_1 U_2 + z^2 U_2^2) = -(U_1 - z U_2)^2 \pmod m,
+\]
+since $1 \equiv -2 \pmod 3$. This is a unit modulo $m$, proving the first identity in~\eqref{eq:cubic-root}. Finally, multiplying the first congruence $z(U_0 U_2 - U_1^2) \equiv U_0 U_1 - T U_2^2 \pmod m$ by $-(U_1 - z U_2)$ and substituting $U_0 U_2 - U_1^2 \equiv -(U_1 - z U_2)^2 \pmod m$ and $(U_1 - z U_2)^3 \equiv U_1^3 - T U_2^3 = m' \pmod m$ gives
+\begin{align*}
+  z m' &\equiv -(U_1 - z U_2)(U_0 U_1 - T U_2^2) \\
+       &= -U_0 U_1^2 + T U_1 U_2^2 + z U_2(U_0 U_1 - T U_2^2) \\
+       &\equiv -U_0 U_1^2 + T U_1 U_2^2 + z^2 U_2(U_0 U_2 - U_1^2) \\
+       &\equiv -U_0 U_1^2 + T U_1 U_2^2 - (U_0 + z U_1)(U_0 U_2 - U_1^2) \\
+       &\equiv -U_0 U_1^2 + T U_1 U_2^2 - U_0^2 U_2 + U_0 U_1^2 - U_1(U_0 U_1 - T U_2^2) \\
+       &= -U_0 U_1^2 - U_0^2 U_2 + 2 T U_1 U_2^2
+        \equiv -U_0 U_1^2 - U_0^2 U_2 - T U_1 U_2^2 \pmod m
+\end{align*}
+(equivalently, as an exact polynomial identity in characteristic~$3$, $(U_0 + z U_1 + z^2 U_2)(U_1^2 + U_0 U_2 - z U_1 U_2 - z^2 U_2^2) - (z^3 - T) U_2^2(U_1 - z U_2) = z(U_1^3 - T U_2^3) + U_0 U_1^2 + U_0^2 U_2 + T U_1 U_2^2$), proving the second identity in~\eqref{eq:cubic-root}.
+\end{proof}
+
+\begin{remark}[The characteristic-$3$ completion dimension barrier for $C^3 + T$]
+The two formulas in~\eqref{eq:cubic-root} expose why applying this particular one-variable completion bound beyond $\alpha = 1/3$ gives no saving in characteristic~$3$: in the first formula, the denominator $U_0 U_2 - U_1^2$ has generic degree $\approx 2M/3$ and varies with $U_0$; in the second formula, the denominator $m' = U_1^3 - T U_2^3$ is independent of $U_0$ but has generic degree $\approx M$. Since the free $U_0$-interval has dimension only $\approx M/3$, ordinary square-root completion modulo $m'$ yields an upper bound of size $q^{M/2} \gg q^{M/3}$ even before adjoining the external moduli $n_1, n_2$.
+\end{remark}
+
+%======================================================================
+\section{Lean~4 Formalization, Python Verification, and Disclosure}\label{sec:verification}
+%======================================================================
+
+\subsection*{Two independent zero-dependency verification layers}
+To separate unconditionally machine-checked algebraic and arithmetic certificates from the analytic number theory arguments in this draft, the accompanying repository provides:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+  \item \textbf{Zero-\texttt{sorry} Lean~4 library (\texttt{lean/LandauChar2}, Lean~4.36.0, 27 theorems, no external dependencies):} universally quantified algebraic identities and exact integer/rational certificates checked by the Lean~4 kernel (\texttt{lake build} and \texttt{lake env lean AxiomCheck.lean}, using only standard Lean axioms), covering:
+  \begin{itemize}[leftmargin=1.8em]
+    \item \texttt{Rings.lean}: self-contained commutative ring axioms, divisibility, modular congruence, and Frobenius identities $(a+b)^2 = a^2 + b^2$ (char~$2$) and $(a \pm b)^3 = a^3 \pm b^3$ (char~$3$);
+    \item \texttt{Char2MasterPhase.lean}: characteristic-$2$ squaring congruence $(U + V r_\ell)^2 \equiv m \pmod{V\ell}$, exact prime-level coprimality equivalences~\eqref{eq:coprime-equiv}, unrestricted and progression master congruences of Proposition~\ref{prop:master-phase}, error-fraction vanishing degree bounds, and the zero-remainder pairing identity of Lemma~\ref{lem:sqrt-exact}\textup{(c)};
+    \item \texttt{PrimeArgAndCubic.lean}: binary forced-factor obstruction $W^2 \mid (P^2 + B_*)$ (Theorem~\ref{thm:prime-arg}\textup{(a)}), exact factorization $P^2 + T = (T+1)(1 + (T+1)U^2)$ (Theorem~\ref{thm:prime-arg}\textup{(b)}), and all four characteristic-$3$ cubic congruences $U_1^3 - T U_2^3 \equiv (U_1 - z U_2)^3 \pmod m$, $U_0 U_2 - U_1^2 \equiv -(U_1 - z U_2)^2 \pmod m$, $z(U_0 U_2 - U_1^2) \equiv U_0 U_1 - T U_2^2 \pmod m$, and $z(U_1^3 - T U_2^3) \equiv -U_0 U_1^2 - U_0^2 U_2 - T U_1 U_2^2 \pmod m$ (Theorem~\ref{thm:frobenius}\textup{(b)});
+    \item \texttt{SieveCertificates.lean}: universal Richert weight inequality $W(G) \le 3 - \Omega(G)$ and $W(G) > 0 \implies \Omega(G) \le 2$ (Theorem~\ref{thm:landau-p2}), exact dispersion budgets at $\alpha = 27/50$ and $\alpha = 537/1000$ for $\gamma < 14/2125$ (Theorems~\ref{thm:landau-p2}--\ref{thm:dispersion}), the ternary divisor area identity $\frac{3}{2} + 3\cdot\frac{1}{288} = \frac{145}{96} > \frac{3}{2}$ (Theorem~\ref{thm:tau3}), the Frobenius Landau margin $27 > 16$ (Theorem~\ref{thm:frobenius}\textup{(a)}), and exact large-integer-power Sawin--Greaves entropy certificates~\eqref{eq:sawin-int-pow} certifying $K = 12$ ($x = 31/100$) passes, $K = 11$ ($x = 8/25$) fails, and $K = 13$ ($x = 71/250$) passes (Theorem~\ref{thm:prime-arg}\textup{(c)}).
+  \end{itemize}
+  \item \textbf{Standalone Python~3 verification suite (\texttt{verify\_paper\_C.py}, standard library only):} verifies:
+  \begin{enumerate}[label=(\arabic*)]
+    \item Proposition~\ref{prop:master-phase}\textup{(a)} (unrestricted master phase~\eqref{eq:master-phase}) against direct polynomial roots over $\Ft$ (1{,}386 tuples), $\F_4$ (29{,}760 tuples), and $\F_8$ (36{,}848 tuples) at $(M, b, L) = (5, 3, 6)$, including $(V, \ell) \ne 1$ and off-diagonal $K = 0$;
+    \item Proposition~\ref{prop:master-phase}\textup{(b)} (progression master phase~\eqref{eq:master-phase-ap}) over $\Ft$ (612 cases, including 288 with $(Q, V) \ne 1$) and Lemma~\ref{lem:sqrt-exact}\textup{(c)} exact zero-remainder sums;
+    \item Exact outward-rounded integer quadrature certificates for Theorem~\ref{thm:landau-p2}: unrestricted ($\mathcal{C} \ge 0.01420181827594$) and progression ($\text{margin} = 643{,}480{,}454 / 10^{12} > 0$);
+    \item Theorem~\ref{thm:prime-arg}\textup{(a)--(b)} forced-factor checks on all 224 binary irreducibles of degrees $2 \le L \le 10$ for $B_* = 1 + T^3(T+1)^2$ and $B = T$;
+    \item Theorem~\ref{thm:prime-arg}\textup{(b)--(c)} exact outward-rounded mixed-Selberg $P_4$ certificate ($q = 2$, credit $-$ debit $= 14{,}978{,}173{,}321{,}035{,}782 > 0$ at scale $10^{16}$), Richert $P_3$ certificate at $q = 2^{13}$ (margin $= 55{,}258{,}861{,}763/10^{12} > 0$), and Sawin--Greaves integer-power entropy checks at $K = 11, 12, 13$;
+    \item Theorem~\ref{thm:frobenius}\textup{(b)} both characteristic-$3$ cube-root identities~\eqref{eq:cubic-root} on all 243 monic squarefree moduli of degrees $1 \le \deg m \le 5$ over $\Fthree[T]$.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection*{AI-assistance and authorship disclosure}
+This manuscript is shared openly as an AI-assisted mathematical research draft. The research direction, problem selection, iterative steering, and verification pipeline were orchestrated by the repository maintainer (\texttt{l-tinuviel}, outside professional academic mathematics), while the mathematical proof derivations, adversarial referee auditing, LaTeX drafting, and Lean~4 / Python verification code were generated with large-language-model agents. Every theorem in \texttt{lean/LandauChar2} is unconditionally machine-verified by the Lean~4 kernel with zero \texttt{sorry} and zero custom axioms; the surrounding analytic number theory arguments (Kloosterman dispersion estimates, Iwaniec linear sieve prime-label transfer, mixed-dimension Selberg Laplace transform, and asymptotic transfers) have undergone automated adversarial referee auditing but have \emph{not} yet been line-by-line verified by a human specialist. Independent review, critique, and further Lean~4 formalization by number theorists are warmly welcomed.
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{Con05}
+K.~Conrad,
+\emph{Irreducible values of polynomials: a non-analogy},
+in: \emph{Number Fields and Function Fields---Two Parallel Worlds}, Progr.\ Math.\ \textbf{239}, Birkh\"auser, Boston, 2005, pp.~71--85.
+
+\bibitem{Ent16}
+A.~Entin,
+\emph{On the Bateman--Horn conjecture for polynomials over large finite fields},
+Compos.\ Math.\ \textbf{152} (2016), no.~12, 2525--2544; arXiv:1409.0846.
+
+\bibitem{Gre86}
+G.~Greaves,
+\emph{The weighted linear sieve and Selberg's $\lambda^2$-method},
+Acta Arith.\ \textbf{47} (1986), no.~1, 71--96.
+
+\bibitem{HR74}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods},
+London Math.\ Soc.\ Monogr.\ \textbf{4}, Academic Press, London--New York, 1974.
+
+\bibitem{Iwa78}
+H.~Iwaniec,
+\emph{Almost-primes represented by quadratic polynomials},
+Invent.\ Math.\ \textbf{47} (1978), no.~2, 171--188.
+
+\bibitem{Iwa80}
+H.~Iwaniec,
+\emph{A new form of the error term in the linear sieve},
+Acta Arith.\ \textbf{37} (1980), 307--320.
+
+\bibitem{Kao16}
+P.-H.~Kao,
+\emph{Almost-prime polynomials with prime arguments},
+preprint (2016), arXiv:1606.03505.
+
+\bibitem{Ric69}
+H.-E.~Richert,
+\emph{Selberg's sieve with weights},
+Mathematika \textbf{16} (1969), 1--22.
+
+\bibitem{Saw21}
+W.~Sawin,
+\emph{Square-root cancellation for sums of factorization functions over squarefree progressions in $\mathbb{F}_q[t]$},
+Acta Math., to appear; arXiv:2102.09730.
+
+\bibitem{SS20}
+W.~Sawin and M.~Shusterman,
+\emph{M\"obius cancellation on polynomial sequences and the quadratic Bateman--Horn conjecture over function fields},
+Invent.\ Math.\ \textbf{229} (2022), no.~2, 751--927; arXiv:2008.09905.
+
+\end{thebibliography}
+
+\end{document}

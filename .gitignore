@@ -1,0 +1,16 @@
+# Lean 4 build artifacts
+lean/.lake/
+lean/lake-manifest.json
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python caches
+__pycache__/
+*.pyc

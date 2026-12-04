@@ -1,0 +1,29 @@
+import LandauChar2
+
+#print axioms LandauChar2.char2_sq_add
+#print axioms LandauChar2.char3_cube_add
+#print axioms LandauChar2.char3_cube_sub
+#print axioms LandauChar2.char2_u_plus_vr_sq_mod_Vell
+#print axioms LandauChar2.char2_prime_div_equiv_ell
+#print axioms LandauChar2.char2_prime_div_equiv_V
+#print axioms LandauChar2.char2_master_phase_congr
+#print axioms LandauChar2.char2_ap_master_phase_congr
+#print axioms LandauChar2.char2_error_fraction_deg_unrestricted
+#print axioms LandauChar2.char2_error_fraction_deg_ap
+#print axioms LandauChar2.zero_remainder_pairing_identity
+#print axioms LandauChar2.binary_forced_W2_divisibility
+#print axioms LandauChar2.binary_forced_W2_dvd
+#print axioms LandauChar2.binary_forced_Tp1_factorization
+#print axioms LandauChar2.char3_cubic_deriv_cube
+#print axioms LandauChar2.char3_cubic_denom_eq_neg_sq
+#print axioms LandauChar2.char3_cubic_formula_one
+#print axioms LandauChar2.char3_cubic_formula_two
+#print axioms LandauChar2.richert_weight_le_three_sub_omega
+#print axioms LandauChar2.omega_le_two_of_richert_pos
+#print axioms LandauChar2.dispersion_unrestricted_budget
+#print axioms LandauChar2.dispersion_ap_budget
+#print axioms LandauChar2.tau3_bilinear_area_145_over_96
+#print axioms LandauChar2.frobenius_landau_27_gt_16
+#print axioms LandauChar2.sawin_greaves_K12_passes
+#print axioms LandauChar2.sawin_greaves_K11_fails
+#print axioms LandauChar2.sawin_richert_K13_passes

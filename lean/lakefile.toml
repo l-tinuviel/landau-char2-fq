@@ -1,0 +1,6 @@
+name = "LandauChar2"
+version = "1.0.0"
+defaultTargets = ["LandauChar2"]
+
+[[lean_lib]]
+name = "LandauChar2"
