@@ -1,6 +1,7 @@
 # Unconditional Landau–Iwaniec $P_2$ Theorem for $C^2 + B$ over Every Characteristic-2 Finite Field $\mathbb{F}_{2^a}[T]$, Prime-Argument $P^2 + B$, and Higher Frobenius $C^p + B$
 
 [![Verify Lean 4 & Python Certificates](https://github.com/l-tinuviel/landau-char2-fq/actions/workflows/verify.yml/badge.svg)](https://github.com/l-tinuviel/landau-char2-fq/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24860220.svg)](https://doi.org/10.5281/zenodo.24860220)
 
 **Machine-checked Lean 4 core (27 universal theorems & exact arithmetic certificates, zero `sorry`, zero external dependencies) + LaTeX research draft + zero-dependency Python 3 verification suite.**
 
